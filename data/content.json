@@ -78,7 +78,7 @@
         "FiveM",
         "3D"
       ],
-      "desc": "Mi propia aplicación para crear ropa personalizada de FiveM sin necesidad de dominar Blender. Reúne en un solo programa todo el proceso: aplicar el diseño sobre la prenda, presentarla como en una sesión de fotos y exportarla lista para meterla en un servidor.\n\nGran parte del código lo desarrollé apoyándome en la inteligencia artificial, pero la idea, el diseño de la app y cada decisión nacen de mis años creando ropa para FiveM y de saber exactamente qué necesita un creador.",
+      "desc": "Mi propia aplicación para crear ropa personalizada de FiveM sin necesidad de dominar Blender. Reúne en un solo programa todo el proceso: aplicar el diseño sobre la prenda en el editor de texturas, presentarla en el showroom 3D con escenas, materiales y logos, y exportarla en imagen, vídeo, GIF o lista para meterla en un servidor.\n\nGran parte del código lo desarrollé apoyándome en la inteligencia artificial, pero la idea, el diseño de la app y cada decisión nacen de mis años creando ropa para FiveM y de saber exactamente qué necesita un creador.",
       "det": [
         {
           "k": "Tipo",
@@ -94,6 +94,11 @@
         }
       ],
       "imgs": [
+        "img/works/vz-studio-1-escena.jpg",
+        "img/works/vz-studio-2-editor.jpg",
+        "img/works/vz-studio-3-showroom.jpg",
+        "img/works/vz-studio-4-logos.jpg",
+        "img/works/vz-studio-5-exportar.jpg",
         "img/works/vz-studio-app-cover.jpg"
       ],
       "created": 1796762723245
