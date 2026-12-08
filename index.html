@@ -67,6 +67,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wordmark{width:min(100%,880px);height:auto;display:block;margin-left:-1%}
 .who{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end;border-top:1px solid var(--line);padding-top:clamp(18px,2.5vw,30px)}
 .who h1{font-size:clamp(30px,4vw,48px);font-weight:600}
+.me{display:flex;align-items:center;gap:14px}
+.avatar{width:clamp(52px,6vw,68px);height:clamp(52px,6vw,68px);border-radius:50%;border:1px solid var(--sand2);object-fit:cover;flex:none}
 .who p{margin:8px 0 0;color:var(--soft);font-size:17px;max-width:46ch}
 .figs{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap;justify-content:flex-end}
 .figs div{display:grid}
@@ -83,7 +85,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <img class="wordmark" src="img/vz-wordmark.png" alt="VZ Studio">
     <div class="who">
       <div>
-        <h1>Pablo Vélez</h1>
+        <div class="me"><img class="avatar" src="img/pablo-avatar.jpg" alt="Pablo Vélez" width="68" height="68"><h1>Pablo Vélez</h1></div>
         <p>Diseñador y modelador 3D. Ropa personalizada, prendas para videojuegos, branding y piezas visuales para marcas.</p>
       </div>
       <div class="figs"><div><b>4</b><span>años diseñando</span></div><div><b>+500</b><span>clientes</span></div><div id="fWorks" hidden><b id="nWorks">0</b><span>proyectos</span></div></div>
@@ -124,7 +126,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 <style>
 .story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .story .txt{font-size:clamp(17px,1.6vw,20px);line-height:1.7;color:var(--ink);white-space:pre-line;max-width:62ch}
-.story img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+.story img{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid var(--line);display:block;justify-self:end}
+@media(max-width:760px){.story img{justify-self:start;max-width:360px}}
 @media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="historia" style="border-top:1px solid var(--line)"><div class="wrap">
