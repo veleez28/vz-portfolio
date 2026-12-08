@@ -1,0 +1,38 @@
+{
+  "cats": [
+    {
+      "id": "ropa",
+      "name": "Ropa"
+    },
+    {
+      "id": "gaming",
+      "name": "Ropa para videojuegos"
+    },
+    {
+      "id": "3d",
+      "name": "Modelado y animación 3D"
+    },
+    {
+      "id": "branding",
+      "name": "Branding y logos"
+    },
+    {
+      "id": "anuncios",
+      "name": "Anuncios y carteles"
+    },
+    {
+      "id": "video",
+      "name": "Vídeos"
+    },
+    {
+      "id": "webs",
+      "name": "Webs"
+    }
+  ],
+  "story": {
+    "text": "",
+    "img": ""
+  },
+  "works": [],
+  "steps": []
+}

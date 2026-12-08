@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Vélez VZ Studio</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Pablo Vélez · VZ Studio. Diseñador y modelador 3D: ropa personalizada, prendas para videojuegos y branding.">
+<meta property="og:title" content="Pablo Vélez · VZ Studio">
+<meta property="og:description" content="Ropa personalizada, prendas para videojuegos, modelado 3D y branding.">
+<meta property="og:image" content="img/preview.png">
+<meta name="apple-mobile-web-app-title" content="VZ Studio">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a designer's own studio site, quiet and luxurious, with flow
+   IDEA a black-and-sand atelier book: the VZ Studio calligraphy is the signature on every page
+   PICTURE the vzstudio script wordmark drawn huge across the first screen, the star mark cropped large behind it
+   COLOUR near-black #0c0b0a ground, sand #d8c8ab ink and marks, brown #7a5f48 support; one dark world, fixed
+   TYPE Playfair Display italic for section names + Manrope for everything else
+   LAYOUT laptop: wordmark across the top, name and figures beneath, sections as full-width bands; phone: stacked, tabs scroll */
+:root{color-scheme:dark;--bg:#0c0b0a;--panel:#151311;--panel2:#1c1916;--line:#2b2723;--sand:#d8c8ab;--sand2:#b8a688;--brown:#7a5f48;--ink:#eee6d7;--soft:#9b9183}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.script{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--sand)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--sand);background:var(--sand);color:#15120f;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--sand)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;flex:none}
+.brand img{height:30px;width:auto}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px}
+.tabs a:hover{color:var(--ink);background:var(--panel)}
+.tabs a.lock::after{content:" ·  privado";color:var(--brown);font-size:12px}
+@media(max-width:600px){.brand span{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/vz-star.png" alt="VZ Studio"><span>Pablo Vélez</span></a>
+  <nav class="tabs" id="tabs"><a href="#trabajos">Trabajos</a><a href="#historia">Mi historia</a><a href="#trayectoria">Trayectoria</a><a href="#recursos" class="lock" id="tabRes" hidden>Recursos</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)}
+.hero .ghoststar{position:absolute;right:-8%;top:-6%;width:min(70vw,900px);opacity:.07;pointer-events:none}
+.hero .inner{position:relative;display:grid;gap:clamp(18px,3vw,34px)}
+.wordmark{width:min(100%,880px);height:auto;display:block;margin-left:-1%}
+.who{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end;border-top:1px solid var(--line);padding-top:clamp(18px,2.5vw,30px)}
+.who h1{font-size:clamp(30px,4vw,48px);font-weight:600}
+.who p{margin:8px 0 0;color:var(--soft);font-size:17px;max-width:46ch}
+.figs{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap;justify-content:flex-end}
+.figs div{display:grid}
+.figs b{font-size:clamp(28px,3vw,40px);font-weight:600;color:var(--sand);font-variant-numeric:tabular-nums;line-height:1.1}
+.figs span{color:var(--soft);font-size:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.edchip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;border:1px dashed var(--brown);border-radius:16px;color:var(--soft);font-size:14px}
+.edchip b{color:var(--sand);font-weight:600}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.figs{justify-content:flex-start}}
+</style>
+<section class="band hero" id="inicio">
+  <img class="ghoststar" src="img/vz-star.png" alt="">
+  <div class="wrap inner">
+    <img class="wordmark" src="img/vz-wordmark.png" alt="VZ Studio">
+    <div class="who">
+      <div>
+        <h1>Pablo Vélez</h1>
+        <p>Diseñador y modelador 3D. Ropa personalizada, prendas para videojuegos, branding y piezas visuales para marcas.</p>
+      </div>
+      <div class="figs"><div><b>4</b><span>años diseñando</span></div><div><b>+500</b><span>clientes</span></div><div id="fWorks" hidden><b id="nWorks">0</b><span>proyectos</span></div></div>
+    </div>
+    <div class="cta"><a class="btn" href="#trabajos">Ver trabajos</a><a class="btn ghost" href="#contacto">Contactar</a></div>
+    <div class="edchip" id="edChip" hidden><b>Modo editor</b><span>Los botones de añadir, editar y la sección Recursos solo los ves tú.</span><button class="btn sm" id="dlBtn">Descargar mi web</button><button class="btn ghost sm" id="helpBtn">Cómo publicarla</button></div>
+  </div>
+</section>
+
+<style>
+.shead{display:flex;justify-content:space-between;align-items:end;gap:14px 24px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,34px)}
+.shead h2{font-size:clamp(44px,6vw,72px);line-height:1}
+.shead p{margin:6px 0 0;color:var(--soft);max-width:52ch}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:22px;padding-bottom:2px}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--sand);color:#15120f;border-color:var(--sand)}
+.chip em{font-style:normal;opacity:.65;margin-left:5px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;grid-auto-flow:dense}
+@media(min-width:900px){.card.big{grid-column:span 2;grid-row:span 2;grid-template-rows:minmax(0,1fr) auto auto}.card.big .img{aspect-ratio:auto;min-height:100%}.card.big h3{font-size:24px}}
+.card{border:0;padding:0;background:none;text-align:left;cursor:pointer;display:grid;gap:8px;color:var(--ink);align-content:start}
+.card .cat{color:var(--sand2);font-size:13px}
+.card .img{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.card:hover img{transform:scale(1.04)}
+.card .n{position:absolute;right:10px;top:10px;background:rgba(12,11,10,.75);color:var(--sand);border-radius:999px;padding:3px 10px;font-size:13px}
+.card .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3{font-size:19px}
+.card small{color:var(--soft);font-size:14px;white-space:nowrap}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:clamp(26px,4vw,48px);color:var(--soft);display:grid;gap:12px;justify-items:start}
+.empty .script{font-size:34px;line-height:1.1}
+</style>
+<section class="band" id="trabajos"><div class="wrap">
+  <div class="shead"><div><h2 class="script">Trabajos</h2><p>Mis diseños ordenados por categorías.</p></div><div class="cta"><button class="btn ghost" id="manCats" hidden>Categorías</button><button class="btn" id="addWork" hidden>+ Añadir trabajo</button></div></div>
+  <div class="chips" id="wChips" role="group" aria-label="Filtrar trabajos"></div>
+  <div class="grid" id="wGrid"></div>
+</div></section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.story .txt{font-size:clamp(17px,1.6vw,20px);line-height:1.7;color:var(--ink);white-space:pre-line;max-width:62ch}
+.story img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="historia" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="shead"><h2 class="script">Mi historia</h2><button class="btn ghost" id="editStory" hidden>Editar mi historia</button></div>
+  <div id="storyBox"></div>
+</div></section>
+
+<style>
+.tl{position:relative;display:grid;gap:0;padding-left:clamp(28px,5vw,64px)}
+.tl::before{content:"";position:absolute;left:clamp(8px,1.6vw,20px);top:8px;bottom:8px;width:1px;background:linear-gradient(var(--sand2),var(--line))}
+.step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step::before{content:"";position:absolute;left:calc(-1 * clamp(28px,5vw,64px) + clamp(8px,1.6vw,20px) - 5px);top:32px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--sand)}
+.step .yr{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--sand);font-size:32px;line-height:1}
+.step h3{font-size:21px;margin:6px 0 6px}
+.step p{margin:0;color:var(--soft);white-space:pre-line;max-width:60ch}
+.step img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;max-height:240px;object-fit:cover}
+.step .ed{display:flex;gap:8px;margin-top:12px}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="trayectoria" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="shead"><div><h2 class="script">Trayectoria</h2><p>Mi recorrido en estos 4 años como diseñador y modelador 3D.</p></div><button class="btn" id="addStep" hidden>+ Añadir hito</button></div>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.rtools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.rtools input{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:16px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.file{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid}
+.file .th{aspect-ratio:1;background:repeating-conic-gradient(#1d1a17 0 25%,#171512 0 50%) 0 0/22px 22px;display:grid;place-items:center}
+.file .th img{max-width:86%;max-height:86%;object-fit:contain}
+.file .th span{font-size:22px;font-weight:700;color:var(--sand);letter-spacing:.04em}
+.file .meta{padding:10px 12px;display:grid;gap:2px}
+.file b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.file small{color:var(--soft);font-size:13px}
+.file .acts{display:flex;gap:6px;padding:0 12px 12px}
+.file .acts button{flex:1;min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:13px}
+.file .acts button:first-child{border-color:var(--sand);color:var(--sand)}
+.rmsg{color:var(--soft);font-size:14px;margin:12px 0 0}
+</style>
+<section class="band" id="recursos" hidden><div class="wrap">
+  <div class="shead"><div><h2 class="script">Recursos</h2><p>Tu archivo privado: logos de la marca, diseños en PNG, mockups y todo lo que usas para hacer tus prendas. Solo lo ves tú y no sale en la web que descargas.</p></div><div class="cta"><button class="btn ghost" id="addFolder">+ Carpeta</button><button class="btn" id="addFiles">+ Subir archivos</button></div></div>
+  <div class="chips" id="rChips" role="group" aria-label="Carpetas"></div>
+  <div class="rtools"><input id="rSearch" type="search" placeholder="Buscar por nombre…" aria-label="Buscar archivos"></div>
+  <div class="files" id="rGrid"></div>
+  <p class="rmsg" id="rMsg"></p>
+</div></section>
+
+<style>
+.contact{border-top:1px solid var(--line);text-align:left}
+.contact .wrap{display:grid;gap:20px}
+.contact .script{font-size:clamp(44px,6vw,72px);line-height:1}
+.mail{font-size:clamp(20px,3.6vw,40px);font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--sand);justify-self:start;padding-bottom:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.foot img{height:44px;width:auto;opacity:.9}
+</style>
+<section class="band contact" id="contacto"><div class="wrap">
+  <h2 class="script">Hablemos</h2>
+  <a class="mail" href="mailto:pablovelez.creative@gmail.com">pablovelez.creative@gmail.com</a>
+  <div class="cta"><button class="btn" id="copyMail">Copiar correo</button><a class="btn ghost" href="mailto:pablovelez.creative@gmail.com">Escribir un email</a></div>
+  <div class="foot"><img src="img/vz-logo.png" alt="VZ Studio"><span>© <span id="yr">2026</span> Pablo Vélez · VZ Studio</span></div>
+</div></section>
+
+<style>
+.ov{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;overflow-y:auto}
+.ov.on{display:block}
+.ov .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ov .bar>span{color:var(--soft);font-weight:500}
+.ov .bar .cta{gap:8px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.spread .txt{position:sticky;top:84px;display:grid;gap:14px}
+.spread h2{font-size:clamp(30px,4vw,48px)}
+.spread .whoi{color:var(--sand);font-weight:600}
+.spread p{margin:0;color:var(--soft);font-size:17px;white-space:pre-line}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.det{margin:0;border-top:1px solid var(--line)}
+.det div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.det dt{color:var(--soft);font-size:14px}.det dd{margin:0}
+.shots{display:grid;gap:16px}
+.shots img{width:100%;border-radius:18px;border:1px solid var(--line);display:block;background:var(--panel)}
+@media(max-width:820px){.spread{grid-template-columns:minmax(0,1fr)}.spread .txt{position:static}}
+.frm{max-width:760px;margin:0 auto;display:grid;gap:16px}
+.frm h2{font-size:clamp(36px,5vw,52px);line-height:1.05}
+.frm label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.frm input,.frm select,.frm textarea{font-size:16px;font-weight:400;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);width:100%}
+.frm textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.dets{display:grid;gap:8px}.dets div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:8px}
+.drop{border:1px dashed var(--sand2);border-radius:16px;padding:22px;display:grid;place-items:center;gap:6px;text-align:center;color:var(--soft);cursor:pointer;font-weight:400}
+.drop b{color:var(--sand)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.tb{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:var(--panel)}
+.tb.first{border:2px solid var(--sand)}
+.tb img{width:100%;height:100%;object-fit:cover;display:block}
+.tb .a{position:absolute;left:6px;right:6px;bottom:6px;display:flex;justify-content:space-between;gap:6px}
+.tb button{min-height:30px;padding:0 10px;border-radius:999px;border:0;background:rgba(12,11,10,.82);color:var(--ink);font-size:12px;cursor:pointer}
+.tb em{position:absolute;left:6px;top:6px;background:var(--sand);color:#15120f;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.flist{display:grid;gap:6px;color:var(--soft);font-size:14px}
+.clist{display:grid;border-top:1px solid var(--line)}
+.clist div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.clist small{color:var(--soft)}
+.err{color:#e0806a;margin:0;min-height:1.2em;font-size:15px}
+.hint{color:var(--soft);font-weight:400;font-size:14px}
+.help ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.help li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.help li::before{content:counter(s);width:34px;height:34px;border-radius:50%;border:1px solid var(--sand);color:var(--sand);display:grid;place-items:center;font-weight:600}
+.help li span{color:var(--soft)}.help a{color:var(--sand)}
+@media(max-width:600px){.two,.dets div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="ov" id="view" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="bar"><span id="pSec"></span><div class="cta"><button class="btn ghost sm" id="pEdit" hidden>Editar</button><button class="btn ghost sm" id="pDel" hidden>Eliminar</button><button class="btn ghost sm" data-close>Cerrar</button></div></div>
+  <div class="band"><div class="wrap spread">
+    <div class="txt"><span class="whoi" id="pWho"></span><h2 id="pTitle"></h2><div class="tags" id="pTags"></div><p id="pDesc"></p><dl class="det" id="pDet"></dl>
+      <div class="cta"><button class="btn ghost sm" id="prev">← Anterior</button><button class="btn sm" id="next">Siguiente →</button></div></div>
+    <div class="shots" id="pShots"></div>
+  </div></div>
+</div>
+
+<div class="ov" id="wForm" role="dialog" aria-modal="true" aria-labelledby="wfT">
+  <div class="bar"><span>Modo editor</span><button class="btn ghost sm" data-close>Cancelar</button></div>
+  <div class="band"><form class="frm" id="wf" novalidate>
+    <h2 class="script" id="wfT">Nuevo trabajo</h2>
+    <div class="two"><label>Tipo de trabajo<select id="wSec"></select></label><label>Año<input id="wYear" inputmode="numeric" maxlength="4"></label></div>
+    <label>Título<input id="wName" maxlength="80" placeholder="Por ejemplo: Chaqueta personalizada para servidor de GTA RP"></label>
+    <label>Cliente o marca<input id="wWho" maxlength="80" placeholder="Marca propia, o el nombre del cliente"></label>
+    <label>Etiquetas<input id="wTags" maxlength="120" placeholder="Separadas por comas: Sudadera, FiveM, 3D"></label>
+    <label>Descripción<textarea id="wDesc" maxlength="1500" placeholder="Qué es, para quién y qué hiciste"></textarea></label>
+    <div class="dets"><span style="font-weight:600;font-size:15px">Ficha <span class="hint">(opcional)</span></span><div id="wDets"></div></div>
+    <label class="drop" for="wFiles"><b>Imágenes del trabajo</b><span>Toca para elegirlas o arrástralas. La primera es la portada.</span><input type="file" id="wFiles" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden></label>
+    <div class="thumbs" id="wThumbs"></div>
+    <p class="err" id="wErr" role="alert"></p>
+    <div class="cta"><button class="btn" id="wSave" type="submit">Guardar trabajo</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
+  </form></div>
+</div>
+
+<div class="ov" id="sForm" role="dialog" aria-modal="true" aria-labelledby="sfT">
+  <div class="bar"><span>Modo editor</span><button class="btn ghost sm" data-close>Cancelar</button></div>
+  <div class="band"><form class="frm" id="sf" novalidate>
+    <h2 class="script" id="sfT">Nuevo hito</h2>
+    <div class="two"><label>Año<input id="sYear" inputmode="numeric" maxlength="9" placeholder="2023"></label><label>Título<input id="sName" maxlength="90" placeholder="Por ejemplo: Primeros encargos de ropa para FiveM"></label></div>
+    <label>Qué pasó<textarea id="sDesc" maxlength="1200" placeholder="Lo que hiciste, lo que aprendiste, con quién trabajaste…"></textarea></label>
+    <label class="drop" for="sFile"><b>Imagen (opcional)</b><span id="sHint">Toca para elegir una imagen</span><input type="file" id="sFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>
+    <p class="err" id="sErr" role="alert"></p>
+    <div class="cta"><button class="btn" id="sSave" type="submit">Guardar hito</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
+  </form></div>
+</div>
+
+<div class="ov" id="rForm" role="dialog" aria-modal="true" aria-labelledby="rfT">
+  <div class="bar"><span>Recursos privados</span><button class="btn ghost sm" data-close>Cancelar</button></div>
+  <div class="band"><form class="frm" id="rf" novalidate>
+    <h2 class="script" id="rfT">Subir archivos</h2>
+    <label>Carpeta<select id="rFolder"></select></label>
+    <label class="drop" for="rFiles"><b>Elige los archivos</b><span>Cualquier archivo: PSD, AI, PNG, JPG, SVG, PDF, ZIP, vídeos o fuentes. Las imágenes y PDF hasta 20 MB; los PSD y demás formatos se guardan intactos y se descargan igual que los subiste.</span><input type="file" id="rFiles" multiple hidden></label>
+    <div class="flist" id="rList"></div>
+    <p class="err" id="rErr" role="alert"></p>
+    <div class="cta"><button class="btn" id="rSave" type="submit">Subir</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
+  </form></div>
+</div>
+
+<div class="ov" id="fForm" role="dialog" aria-modal="true" aria-labelledby="ffT">
+  <div class="bar"><span>Recursos privados</span><button class="btn ghost sm" data-close>Cancelar</button></div>
+  <div class="band"><form class="frm" id="ff" novalidate>
+    <h2 class="script" id="ffT">Nueva carpeta</h2>
+    <label>Nombre de la carpeta<input id="fName" maxlength="40" placeholder="Por ejemplo: Texturas FiveM"></label>
+    <p class="err" id="fErr" role="alert"></p>
+    <div class="cta"><button class="btn" type="submit">Crear carpeta</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
+  </form></div>
+</div>
+
+<div class="ov" id="cForm" role="dialog" aria-modal="true" aria-labelledby="cfT">
+  <div class="bar"><span>Modo editor</span><button class="btn ghost sm" data-close>Cerrar</button></div>
+  <div class="band"><form class="frm" id="cf" novalidate>
+    <h2 class="script" id="cfT">Tus categorías</h2>
+    <p class="hint">Crea las categorías que quieras para ordenar tus trabajos. Solo puedes quitar una categoría cuando no tiene trabajos dentro.</p>
+    <div class="clist" id="cList"></div>
+    <div class="two"><label>Nueva categoría<input id="cName" maxlength="40" placeholder="Por ejemplo: Colaboraciones, Merch, Texturas…"></label><div style="display:flex;align-items:end"><button class="btn" type="submit">Añadir categoría</button></div></div>
+    <p class="err" id="cErr" role="alert"></p>
+  </form></div>
+</div>
+
+<div class="ov" id="yForm" role="dialog" aria-modal="true" aria-labelledby="yfT">
+  <div class="bar"><span>Modo editor</span><button class="btn ghost sm" data-close>Cancelar</button></div>
+  <div class="band"><form class="frm" id="yf" novalidate>
+    <h2 class="script" id="yfT">Mi historia</h2>
+    <label>Tu historia<textarea id="yText" maxlength="6000" style="min-height:300px" placeholder="Cómo empezaste a diseñar, qué haces ahora, qué te mueve…"></textarea></label>
+    <label class="drop" for="yFile"><b>Foto (opcional)</b><span id="yHint">Toca para elegir una foto tuya o de tu trabajo</span><input type="file" id="yFile" accept="image/png,image/jpeg,image/webp" hidden></label>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:400" id="yRmWrap" hidden><input type="checkbox" id="yRm" style="width:auto"> Quitar la foto actual</label>
+    <p class="err" id="yErr" role="alert"></p>
+    <div class="cta"><button class="btn" id="ySave" type="submit">Guardar</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
+  </form></div>
+</div>
+
+<div class="ov" id="help" role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="bar"><span>Publicar tu web</span><button class="btn ghost sm" data-close>Cerrar</button></div>
+  <div class="band"><div class="frm help">
+    <h2 class="script" id="hT">Publícala con tu enlace</h2>
+    <p class="err" id="dlMsg" style="color:var(--sand)" hidden></p>
+    <ol style="counter-reset:s">
+      <li><div><b>Descarga tu web</b><br><span>Pulsa «Descargar mi web». Se guarda un index.html con tus trabajos, tu historia y tu trayectoria. Tus recursos privados no se incluyen.</span></div></li>
+      <li><div><b>Mételo en una carpeta</b><br><span>Crea una carpeta en tu ordenador (por ejemplo «portfolio») y pon dentro el index.html.</span></div></li>
+      <li><div><b>Arrástrala a Netlify</b><br><span>Entra en <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> y arrastra la carpeta. Te da un enlace .netlify.app.</span></div></li>
+      <li><div><b>Crea una cuenta gratis</b><br><span>Sin cuenta la web se borra en una hora. Con cuenta se queda publicada.</span></div></li>
+      <li><div><b>Cambia el nombre del enlace</b><br><span>En la configuración del sitio, por ejemplo vzstudio.netlify.app si está libre.</span></div></li>
+      <li><div><b>Para actualizarla</b><br><span>Añade trabajos aquí, descarga otra vez y arrastra la carpeta a «Deploys» de tu sitio. El enlace no cambia.</span></div></li>
+    </ol>
+  </div></div>
+</div>
+
+<script>
+{
+const DEF_CATS=[
+ {id:'ropa',name:'Ropa',det:['Prenda','Técnica','Colores']},
+ {id:'gaming',name:'Ropa para videojuegos',det:['Juego o servidor','Prenda','Herramientas']},
+ {id:'3d',name:'Modelado y animación 3D',det:['Tipo','Herramientas','Uso']},
+ {id:'branding',name:'Branding y logos',det:['Entregables','Uso','Colores']},
+ {id:'anuncios',name:'Anuncios y carteles',det:['Formato','Plataforma','Objetivo']},
+ {id:'video',name:'Vídeos',det:['Formato','Duración','Herramientas']},
+ {id:'webs',name:'Webs',det:['Tipo','Secciones','Herramientas']}
+];
+const catDet=id=>(DEF_CATS.find(c=>c.id===id)||{det:['Tipo','Técnica','Herramientas']}).det;
+const APP_ICON='';
+const DEF_FOLDERS=['Logos de la marca','Diseños','Mockups','Texturas y patrones'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=k=>{k=String(k);return k.startsWith('data:image/')||k.includes('/')?k:'/_blob/'+encodeURIComponent(k)};
+const S=v=>String(v??'');
+const cleanW=v=>({id:S(v.id),sec:S(v.sec)||'ropa',title:S(v.title)||'Sin título',who:S(v.who),year:S(v.year),tags:Array.isArray(v.tags)?v.tags.map(S).filter(Boolean):[],desc:S(v.desc),det:Array.isArray(v.det)?v.det.filter(d=>d&&d.k&&d.v).map(d=>({k:S(d.k),v:S(d.v)})):[],imgs:Array.isArray(v.imgs)?v.imgs.map(S).filter(Boolean):[],created:Number(v.created)||0});
+const cleanS=v=>({id:S(v.id),year:S(v.year),title:S(v.title),desc:S(v.desc),img:S(v.img),created:Number(v.created)||0});
+const cleanR=v=>({id:S(v.id),name:S(v.name)||'archivo',folder:S(v.folder)||DEF_FOLDERS[0],asset:S(v.asset),chunks:Array.isArray(v.chunks)?v.chunks.map(S).filter(Boolean):[],size:Number(v.size)||0,type:S(v.type),created:Number(v.created)||0});
+const embedded=document.getElementById('pv-data');
+let cats=DEF_CATS.map(c=>({id:c.id,name:c.name})),story={text:'',img:''},works=[],steps=[],res=[],folders=[...DEF_FOLDERS],canEdit=false,db=null,assets=null,downloads=null,order=[],cur=-1,wFilter='todo',rFilter='todo',delArm=null,editW=null,editS=null,items=[],sPick=null;
+const cleanCats=l=>Array.isArray(l)?l.filter(c=>c&&c.id&&c.name).map(c=>({id:S(c.id),name:S(c.name)})):null;
+if(embedded){try{const d=JSON.parse(embedded.textContent);works=(d.works||[]).map(cleanW);steps=(d.steps||[]).map(cleanS);cats=cleanCats(d.cats)||cats;if(d.story)story={text:S(d.story.text),img:S(d.story.img)}}catch(_){}}
+const catName=id=>(cats.find(c=>c.id===id)||{name:'Otros'}).name;
+$('yr').textContent=new Date().getFullYear();
+function renderCats(){$('wSec').innerHTML=cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');const n={};works.forEach(w=>n[w.sec]=(n[w.sec]||0)+1);$('cList').innerHTML=cats.map(c=>`<div><span>${esc(c.name)} <small>· ${n[c.id]||0} ${n[c.id]===1?'trabajo':'trabajos'}</small></span>${n[c.id]?'<small>Tiene trabajos</small>':`<button type="button" class="btn ghost sm" data-cx="${esc(c.id)}">Quitar</button>`}</div>`).join('')}
+renderCats();
+
+function renderWorks(){
+  const list=works.filter(w=>w.imgs.length).sort((a,b)=>(+b.year||0)-(+a.year||0)||b.created-a.created);
+  $('nWorks').textContent=list.length;$('fWorks').hidden=!list.length;
+  const counts={};list.forEach(w=>counts[w.sec]=(counts[w.sec]||0)+1);
+  const known=new Set(cats.map(c=>c.id));const extra=[...new Set(list.map(w=>w.sec).filter(s=>!known.has(s)))].map(id=>({id,name:'Otros'}));
+  const secs=[...cats,...extra].filter(s=>counts[s.id]);
+  if(wFilter!=='todo'&&!counts[wFilter])wFilter='todo';
+  $('wChips').innerHTML=list.length?[`<button class="chip" data-wf="todo" aria-pressed="${wFilter==='todo'}">Todo<em>${list.length}</em></button>`,...secs.map(s=>`<button class="chip" data-wf="${s.id}" aria-pressed="${wFilter===s.id}">${esc(s.name)}<em>${counts[s.id]}</em></button>`)].join(''):'';
+  order=secs.flatMap(s=>list.filter(w=>w.sec===s.id));
+  const shown=wFilter==='todo'?order:order.filter(w=>w.sec===wFilter);
+  $('wGrid').innerHTML=shown.length?shown.map((w,i)=>`<button class="card${i===0&&shown.length>2?' big':''}" data-w="${esc(w.id)}"><div class="img"><img src="${esc(src(w.imgs[0]))}" alt="${esc(w.title)}" loading="lazy">${w.imgs.length>1?`<span class="n">${w.imgs.length} imágenes</span>`:''}</div><div class="row"><h3>${esc(w.title)}</h3><small>${esc(w.year)}</small></div><span class="cat">${esc(catName(w.sec))}</span></button>`).join('')
+   :`<div class="empty" style="grid-column:1/-1"><span class="script">${canEdit?'Empieza tu archivo':'Muy pronto'}</span><span>${canEdit?'Sube tu primer trabajo: ropa, prendas para videojuegos, modelos 3D, logos… Se ordenan solos por tipo.':'Estoy preparando la selección de trabajos. Escríbeme y te enseño lo que necesites.'}</span>${canEdit?'<button class="btn" data-act="addWork">+ Añadir trabajo</button>':''}</div>`;
+}
+function renderSteps(){
+  const list=[...steps].sort((a,b)=>(parseInt(a.year)||0)-(parseInt(b.year)||0)||a.created-b.created);
+  $('trayectoria').hidden=!list.length&&!canEdit;
+  $('tl').innerHTML=list.length?list.map(s=>`<div class="step"><div><span class="yr">${esc(s.year)}</span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>${canEdit?`<div class="ed"><button class="btn ghost sm" data-se="${esc(s.id)}">Editar</button><button class="btn ghost sm" data-sd="${esc(s.id)}">${delArm==='s'+s.id?'¿Seguro?':'Eliminar'}</button></div>`:''}</div>${s.img?`<img src="${esc(src(s.img))}" alt="" loading="lazy">`:'<span></span>'}</div>`).join('')
+   :`<div class="empty"><span class="script">Tu recorrido</span><span>Añade los momentos clave de estos 4 años: tus primeros encargos, la ropa para videojuegos, el 3D, tus marcas…</span><button class="btn" data-act="addStep">+ Añadir hito</button></div>`;
+}
+const kb=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const ext=n=>(n.split('.').pop()||'').toLowerCase();
+function renderRes(){
+  if(!canEdit)return;
+  const all=[...new Set([...folders,...res.map(r=>r.folder)])];
+  const counts={};res.forEach(r=>counts[r.folder]=(counts[r.folder]||0)+1);
+  if(rFilter!=='todo'&&!all.includes(rFilter))rFilter='todo';
+  $('rChips').innerHTML=[`<button class="chip" data-rf="todo" aria-pressed="${rFilter==='todo'}">Todo<em>${res.length}</em></button>`,...all.map(f=>`<button class="chip" data-rf="${esc(f)}" aria-pressed="${rFilter===f}">${esc(f)}<em>${counts[f]||0}</em></button>`)].join('');
+  $('rFolder').innerHTML=all.map(f=>`<option ${f===rFilter?'selected':''}>${esc(f)}</option>`).join('');
+  const q=$('rSearch').value.trim().toLowerCase();
+  const shown=res.filter(r=>(rFilter==='todo'||r.folder===rFilter)&&(!q||r.name.toLowerCase().includes(q))).sort((a,b)=>b.created-a.created);
+  $('rGrid').innerHTML=shown.length?shown.map(r=>`<div class="file"><div class="th">${/^image\//.test(r.type)?`<img src="${esc(src(r.asset))}" alt="" loading="lazy">`:`<span>${esc(ext(r.name).toUpperCase()||'ARCHIVO')}</span>`}</div><div class="meta"><b>${esc(r.name)}</b><small>${esc(r.folder)} · ${kb(r.size)}</small></div><div class="acts"><button data-rd="${esc(r.id)}">Descargar</button><button data-rx="${esc(r.id)}">${delArm==='r'+r.id?'¿Seguro?':'Borrar'}</button></div></div>`).join('')
+   :`<div class="empty" style="grid-column:1/-1"><span class="script">${q?'Sin resultados':'Carpeta vacía'}</span><span>${q?'Prueba con otro nombre.':'Sube aquí tus logos, diseños en PNG, mockups o texturas para tenerlos siempre a mano.'}</span></div>`;
+}
+function renderStory(){
+  const has=story.text||story.img;
+  $('historia').hidden=!has&&!canEdit;$('editStory').hidden=!canEdit||!has;
+  $('storyBox').innerHTML=has?`<div class="story"><div class="txt">${esc(story.text)}</div>${story.img?`<img src="${esc(src(story.img))}" alt="Pablo Vélez">`:''}</div>`
+   :`<div class="empty"><span class="script">Cuenta tu historia</span><span>Escribe cómo empezaste, qué haces ahora y qué te mueve. Puedes añadir una foto.</span><button class="btn" data-act="story">Escribir mi historia</button></div>`;
+}
+function renderAll(){renderWorks();renderStory();renderSteps();renderRes()}
+renderAll();
+
+function show(i){
+  const w=order[i];if(!w)return;cur=i;delArm=null;
+  $('pSec').textContent=catName(w.sec);$('pWho').textContent=w.who;$('pTitle').textContent=w.title;$('pDesc').textContent=w.desc;
+  $('pTags').innerHTML=w.tags.map(t=>`<span>${esc(t)}</span>`).join('');
+  const det=[...w.det];if(w.year)det.push({k:'Año',v:w.year});
+  $('pDet').innerHTML=det.map(d=>`<div><dt>${esc(d.k)}</dt><dd>${esc(d.v)}</dd></div>`).join('');$('pDet').hidden=!det.length;
+  $('pShots').innerHTML=w.imgs.map((k,j)=>`<img src="${esc(src(k))}" alt="${esc(w.title)}, imagen ${j+1}">`).join('');
+  $('prev').hidden=$('next').hidden=order.length<2;$('pEdit').hidden=$('pDel').hidden=!canEdit;$('pDel').textContent='Eliminar';
+  open('view');if(location.hash!=='#'+w.id)history.replaceState(null,'','#'+w.id);
+}
+function open(id){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));const v=$(id);v.classList.add('on');v.scrollTop=0;document.body.style.overflow='hidden'}
+function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));document.body.style.overflow='';if(order.some(w=>'#'+w.id===location.hash))history.replaceState(null,'','#trabajos')}
+function route(){const i=order.findIndex(w=>'#'+w.id===location.hash);if(i>=0)show(i)}
+window.addEventListener('hashchange',route);
+
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  const w=t.closest('[data-w]');if(w){show(order.findIndex(x=>x.id===w.dataset.w));return}
+  const wf=t.closest('[data-wf]');if(wf){wFilter=wf.dataset.wf;renderWorks();return}
+  const rf=t.closest('[data-rf]');if(rf){rFilter=rf.dataset.rf;renderRes();return}
+  if(t.closest('[data-close]')){closeAll();return}
+  const act=t.closest('[data-act]');if(act){const a=act.dataset.act;a==='addWork'?openW(null):a==='story'?openY():openS(null);return}
+  const cx=t.closest('[data-cx]');if(cx){const id=cx.dataset.cx;try{await db.doc('workmeta/cats').set({list:cats.filter(c=>c.id!==id)})}catch(_){$('cErr').textContent='No se pudo quitar.'}return}
+  const se=t.closest('[data-se]');if(se){openS(steps.find(s=>s.id===se.dataset.se));return}
+  const sd=t.closest('[data-sd]');if(sd){const id=sd.dataset.sd;if(delArm!=='s'+id){delArm='s'+id;renderSteps();return}const s=steps.find(x=>x.id===id);try{await db.collection('timeline').doc(id).delete();if(s?.img)try{await assets.delete(s.img)}catch(_){}}catch(_){}delArm=null;return}
+  const rd=t.closest('[data-rd]');if(rd){dlRes(res.find(r=>r.id===rd.dataset.rd),rd);return}
+  const rx=t.closest('[data-rx]');if(rx){const id=rx.dataset.rx;if(delArm!=='r'+id){delArm='r'+id;renderRes();return}const r=res.find(x=>x.id===id);try{await db.collection('res').doc(id).delete();for(const a of [r?.asset,...(r?.chunks||[])].filter(Boolean))try{await assets.delete(a)}catch(_){}}catch(_){$('rMsg').textContent='No se pudo borrar.'}delArm=null;return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(!$('view').classList.contains('on'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+$('prev').addEventListener('click',()=>show((cur-1+order.length)%order.length));
+$('next').addEventListener('click',()=>show((cur+1)%order.length));
+$('copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pablovelez.creative@gmail.com');$('copyMail').textContent='¡Copiado!'}catch(_){$('copyMail').textContent='pablovelez.creative@gmail.com'}setTimeout(()=>$('copyMail').textContent='Copiar correo',2200)});
+$('rSearch').addEventListener('input',renderRes);
+
+/* ----- trabajos ----- */
+function detRows(sec,vals){const rows=vals&&vals.length?[...vals]:catDet(sec).map(k=>({k,v:''}));while(rows.length<3)rows.push({k:'',v:''});$('wDets').innerHTML=rows.slice(0,3).map((d,i)=>`<div><input id="dk${i}" value="${esc(d.k)}" placeholder="Dato" aria-label="Dato ${i+1}"><input id="dv${i}" value="${esc(d.v)}" placeholder="Valor" aria-label="Valor ${i+1}"></div>`).join('')}
+function thumbs(){$('wThumbs').innerHTML=items.map((it,i)=>`<div class="tb${i?'':' first'}"><img src="${esc(it.url)}" alt="">${i?'':'<em>Portada</em>'}<div class="a">${i?`<button type="button" data-cv="${i}">Portada</button>`:'<span></span>'}<button type="button" data-rm="${i}" aria-label="Quitar">✕</button></div></div>`).join('')}
+function openW(w){editW=w||null;$('wErr').textContent='';$('wfT').textContent=w?'Editar trabajo':'Nuevo trabajo';renderCats();$('wSec').value=w?.sec||cats[0]?.id||'';$('wYear').value=w?.year||String(new Date().getFullYear());$('wName').value=w?.title||'';$('wWho').value=w?.who||'';$('wTags').value=(w?.tags||[]).join(', ');$('wDesc').value=w?.desc||'';detRows($('wSec').value,w?.det);items=(w?.imgs||[]).map(id=>({id,url:src(id)}));thumbs();open('wForm');$('wName').focus()}
+$('wSec').addEventListener('change',()=>{if(![0,1,2].some(i=>$('dv'+i)?.value.trim()))detRows($('wSec').value)});
+function addImgs(list){for(const f of list){if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){$('wErr').textContent='Solo imágenes JPG, PNG, WebP o GIF.';continue}items.push({file:f,url:URL.createObjectURL(f)})}thumbs()}
+$('wFiles').addEventListener('change',e=>{addImgs(e.target.files);e.target.value=''});
+document.querySelectorAll('.drop').forEach(d=>{d.addEventListener('dragover',e=>e.preventDefault())});
+document.querySelector('label[for=wFiles]').addEventListener('drop',e=>{e.preventDefault();addImgs(e.dataTransfer.files)});
+$('wThumbs').addEventListener('click',e=>{const c=e.target.closest('[data-cv]'),r=e.target.closest('[data-rm]');if(c){const[it]=items.splice(+c.dataset.cv,1);items.unshift(it);thumbs()}if(r){items.splice(+r.dataset.rm,1);thumbs()}});
+async function shrink(file){
+  if(file.type==='image/gif')return file;
+  try{const b=await createImageBitmap(file);const s=Math.min(1,2000/Math.max(b.width,b.height));if(s===1&&file.size<2.5e6)return file;
+    const c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);const png=file.type==='image/png'&&file.size<8e6;const x=c.getContext('2d');if(!png){x.fillStyle='#0c0b0a';x.fillRect(0,0,c.width,c.height)}x.drawImage(b,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(o=>r(o||file),png?'image/png':'image/jpeg',.86))}catch(_){return file}
+}
+const errTxt=c=>c==='too_large'?'Algún archivo pesa demasiado (máximo 20 MB).':c==='unsupported_type'?'Ese tipo de archivo no se puede guardar aquí.':(c==='quota_or_state'||c==='quota_exceeded')?'Se ha llenado el espacio: borra algo antiguo.':'No se pudo guardar. Revisa la conexión e inténtalo otra vez.';
+$('wf').addEventListener('submit',async e=>{
+  e.preventDefault();const title=$('wName').value.trim();
+  if(!title){$('wErr').textContent='Ponle un título.';$('wName').focus();return}
+  if(!items.length){$('wErr').textContent='Sube al menos una imagen.';return}
+  const btn=$('wSave');btn.disabled=true;$('wErr').textContent='';const up=[];
+  try{const ids=[];
+    for(let i=0;i<items.length;i++){const it=items[i];if(it.id){ids.push(it.id);continue}btn.textContent=`Subiendo ${i+1} de ${items.length}…`;const r=await assets.upload(await shrink(it.file));up.push(r.id);ids.push(r.id)}
+    btn.textContent='Guardando…';
+    const det=[0,1,2].map(i=>({k:$('dk'+i).value.trim(),v:$('dv'+i).value.trim()})).filter(d=>d.k&&d.v);
+    const body={sec:$('wSec').value,title,who:$('wWho').value.trim(),year:$('wYear').value.trim().slice(0,4),tags:$('wTags').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,8),desc:$('wDesc').value.trim(),det,imgs:ids,created:editW?.created||Date.now()};
+    await (editW?db.collection('works').doc(editW.id):db.collection('works').doc()).set(body);
+    for(const id of (editW?.imgs||[]).filter(x=>!ids.includes(x)))try{await assets.delete(id)}catch(_){}
+    closeAll();
+  }catch(err){for(const id of up)try{await assets.delete(id)}catch(_){}$('wErr').textContent=errTxt(err?.code)}
+  finally{btn.disabled=false;btn.textContent='Guardar trabajo'}
+});
+$('pEdit').addEventListener('click',()=>openW(order[cur]));
+$('pDel').addEventListener('click',async()=>{if(delArm!=='w'){delArm='w';$('pDel').textContent='¿Seguro? Pulsa otra vez';return}const w=order[cur];try{await db.collection('works').doc(w.id).delete();for(const id of w.imgs)try{await assets.delete(id)}catch(_){}closeAll()}catch(_){$('pDel').textContent='No se pudo eliminar'}});
+$('addWork').addEventListener('click',()=>openW(null));
+
+/* ----- categorías ----- */
+$('manCats').addEventListener('click',()=>{$('cErr').textContent='';$('cName').value='';renderCats();open('cForm');$('cName').focus()});
+$('cf').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('cName').value.trim();if(!n){$('cErr').textContent='Escribe un nombre.';return}
+  if(cats.some(c=>c.name.toLowerCase()===n.toLowerCase())){$('cErr').textContent='Ya tienes esa categoría.';return}
+  const id=(n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cat')+'-'+Date.now().toString(36).slice(-4);
+  try{await db.doc('workmeta/cats').set({list:[...cats,{id,name:n}]});$('cName').value='';$('cErr').textContent=''}catch(_){$('cErr').textContent='No se pudo crear la categoría.'}
+});
+/* ----- mi historia ----- */
+let yPick=null;
+function openY(){yPick=null;$('yErr').textContent='';$('yText').value=story.text;$('yRm').checked=false;$('yRmWrap').hidden=!story.img;$('yHint').textContent=story.img?'Toca para cambiar la foto':'Toca para elegir una foto tuya o de tu trabajo';open('yForm');$('yText').focus()}
+$('editStory').addEventListener('click',openY);
+$('yFile').addEventListener('change',e=>{const f=e.target.files[0];if(f){yPick=f;$('yHint').textContent=f.name}});
+$('yf').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=$('ySave');btn.disabled=true;btn.textContent='Guardando…';let up=null;
+  try{let img=story.img;if($('yRm').checked)img='';if(yPick){const r=await assets.upload(await shrink(yPick));up=r.id;img=r.id}
+    const old=story.img;await db.doc('story/main').set({text:$('yText').value.trim(),img});
+    if(old&&old!==img)try{await assets.delete(old)}catch(_){}
+    closeAll();
+  }catch(err){if(up)try{await assets.delete(up)}catch(_){}$('yErr').textContent=errTxt(err?.code)}
+  finally{btn.disabled=false;btn.textContent='Guardar'}
+});
+
+/* ----- trayectoria ----- */
+function openS(s){editS=s||null;sPick=null;$('sErr').textContent='';$('sfT').textContent=s?'Editar hito':'Nuevo hito';$('sYear').value=s?.year||'';$('sName').value=s?.title||'';$('sDesc').value=s?.desc||'';$('sHint').textContent=s?.img?'Ya tiene imagen. Toca para cambiarla':'Toca para elegir una imagen';open('sForm');$('sYear').focus()}
+$('sFile').addEventListener('change',e=>{const f=e.target.files[0];if(f){sPick=f;$('sHint').textContent=f.name}});
+$('sf').addEventListener('submit',async e=>{
+  e.preventDefault();const title=$('sName').value.trim(),year=$('sYear').value.trim();
+  if(!year||!title){$('sErr').textContent='Pon el año y un título.';return}
+  const btn=$('sSave');btn.disabled=true;btn.textContent='Guardando…';let up=null;
+  try{let img=editS?.img||'';if(sPick){const r=await assets.upload(await shrink(sPick));up=r.id;img=r.id}
+    await (editS?db.collection('timeline').doc(editS.id):db.collection('timeline').doc()).set({year,title,desc:$('sDesc').value.trim(),img,created:editS?.created||Date.now()});
+    if(up&&editS?.img)try{await assets.delete(editS.img)}catch(_){}
+    closeAll();
+  }catch(err){if(up)try{await assets.delete(up)}catch(_){}$('sErr').textContent=errTxt(err?.code)}
+  finally{btn.disabled=false;btn.textContent='Guardar hito'}
+});
+$('addStep').addEventListener('click',()=>openS(null));
+
+/* ----- recursos ----- */
+let rPick=[];
+$('addFiles').addEventListener('click',()=>{rPick=[];$('rList').innerHTML='';$('rErr').textContent='';renderRes();open('rForm')});
+$('rFiles').addEventListener('change',e=>{rPick=[...rPick,...e.target.files];e.target.value='';$('rList').innerHTML=rPick.map(f=>`<span>${esc(f.name)} · ${kb(f.size)}</span>`).join('')});
+document.querySelector('label[for=rFiles]').addEventListener('drop',e=>{e.preventDefault();rPick=[...rPick,...e.dataTransfer.files];$('rList').innerHTML=rPick.map(f=>`<span>${esc(f.name)} · ${kb(f.size)}</span>`).join('')});
+const CH=12*1048576;
+const TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',pdf:'application/pdf',mp4:'video/mp4',webm:'video/webm',woff2:'font/woff2',woff:'font/woff',ttf:'font/ttf',otf:'font/otf',txt:'text/plain',csv:'text/csv',json:'application/json',md:'text/markdown'};
+$('rf').addEventListener('submit',async e=>{
+  e.preventDefault();if(!rPick.length){$('rErr').textContent='Elige al menos un archivo.';return}
+  const folder=$('rFolder').value,btn=$('rSave');btn.disabled=true;const bad=[];
+  for(let i=0;i<rPick.length;i++){const f=rPick[i];const type=TYPES[ext(f.name)];
+    btn.textContent=`Subiendo ${i+1} de ${rPick.length}…`;const up=[];
+    try{
+      if(type&&f.size<=20*1048576){const r=await assets.upload(f,{type});up.push(r.id);await db.collection('res').doc().set({name:f.name,folder,asset:r.id,size:f.size,type,created:Date.now()})}
+      else{const parts=Math.ceil(f.size/CH)||1;
+        for(let p=0;p<parts;p++){btn.textContent=`Subiendo ${i+1} de ${rPick.length} (parte ${p+1} de ${parts})…`;const b64=(await toData(f.slice(p*CH,(p+1)*CH))).split(',')[1]||'';const r=await assets.upload(new Blob([b64],{type:'text/plain'}),{type:'text/plain'});up.push(r.id)}
+        await db.collection('res').doc().set({name:f.name,folder,chunks:up,size:f.size,type:'wrapped',created:Date.now()})}
+    }catch(err){for(const id of up)try{await assets.delete(id)}catch(_){}bad.push(f.name+' ('+errTxt(err?.code).toLowerCase()+')')}}
+  btn.disabled=false;btn.textContent='Subir';
+  if(bad.length){$('rErr').textContent='No se subieron: '+bad.join(', ');rPick=[];$('rList').innerHTML=''}else{rFilter=folder;closeAll()}
+});
+$('addFolder').addEventListener('click',()=>{$('fName').value='';$('fErr').textContent='';open('fForm');$('fName').focus()});
+$('ff').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('fName').value.trim();if(!n){$('fErr').textContent='Ponle un nombre.';return}
+  if(folders.includes(n)){$('fErr').textContent='Ya tienes una carpeta con ese nombre.';return}
+  try{await db.doc('resmeta/folders').set({list:[...folders,n]});rFilter=n;closeAll()}catch(_){$('fErr').textContent='No se pudo crear la carpeta.'}
+});
+async function dlRes(r,b){
+  if(!r)return;const old=b.textContent;b.textContent='…';
+  try{let blob;
+    if(r.chunks.length){const bufs=[];for(let p=0;p<r.chunks.length;p++){b.textContent=`${p+1}/${r.chunks.length}`;const s=await (await fetch(src(r.chunks[p]))).text();const bin=atob(s.trim());const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);bufs.push(u)}blob=new Blob(bufs)}
+    else blob=await (await fetch(src(r.asset))).blob();
+    await downloads.save({filename:r.name,data:blob});$('rMsg').textContent=''}
+  catch(err){if(err?.code!=='declined')$('rMsg').textContent=err?.code==='host_unavailable'?'Esta app no puede guardar archivos: ábrelo en el navegador del ordenador.':err?.code==='rejected_extension'?'Este tipo de archivo no se puede descargar desde aquí.':'No se pudo descargar. Inténtalo otra vez.'}
+  finally{b.textContent=old}
+}
+
+/* ----- descargar web ----- */
+const toData=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(b)});
+$('helpBtn').addEventListener('click',()=>{$('dlMsg').hidden=true;open('help')});
+$('dlBtn').addEventListener('click',async()=>{
+  const btn=$('dlBtn');const list=works.filter(w=>w.imgs.length);
+  if(!list.length&&!steps.length&&!story.text){$('dlMsg').textContent='Primero añade algún trabajo o hito: ahora tu web saldría vacía.';$('dlMsg').hidden=false;open('help');return}
+  btn.disabled=true;
+  try{btn.textContent='Preparando…';
+    let r=await fetch('index.html',{cache:'no-store'});if(!r.ok)r=await fetch(location.href.split('#')[0],{cache:'no-store'});
+    let html=(await r.text()).replace(/<script id="pv-data"[\s\S]*?<\/script>\n?/,'');
+    if(!html.includes('<head>'))throw 0;
+    const total=list.reduce((a,w)=>a+w.imgs.length,0)+steps.filter(s=>s.img).length+(story.img?1:0);let n=0;
+    const pack=async id=>{n++;btn.textContent=`Empaquetando ${n} de ${total}…`;const x=await fetch(src(id));return x.ok?await toData(await x.blob()):''};
+    const W=[];for(const w of list){const imgs=[];for(const id of w.imgs){const d=await pack(id);if(d)imgs.push(d)}W.push({...w,imgs})}
+    const St=[];for(const s of steps)St.push({...s,img:s.img?await pack(s.img):''});
+    const Sy={text:story.text,img:story.img?await pack(story.img):''};
+    const json=JSON.stringify({works:W,steps:St,cats,story:Sy}).replace(/</g,'\\u003c');
+    html=html.replace('<head>',()=>'<head>\n<script id="pv-data" type="application/json">'+json+'<\/script>');
+    btn.textContent='Descargando…';
+    await downloads.save({filename:'index.html',data:new Blob([html],{type:'text/html'})});
+    $('dlMsg').textContent='¡Descargada! Sigue estos pasos para publicarla.';$('dlMsg').hidden=false;open('help');
+  }catch(err){if(err?.code!=='declined'){$('dlMsg').textContent=err?.code==='host_unavailable'?'Esta app no puede guardar archivos: abre el portfolio en el navegador del ordenador.':'No se pudo preparar la descarga. Inténtalo otra vez.';$('dlMsg').hidden=false;open('help')}}
+  finally{btn.disabled=false;btn.textContent='Descargar mi web'}
+});
+
+/* ----- arranque ----- */
+if(!embedded&&APP_ICON&&window.claude?.use){window.claude.use('desktop').then(dk=>{if(dk?.app?.dock)return dk.app.dock.setIcon(APP_ICON)}).catch(()=>{})}
+(async()=>{
+  if(embedded){route();return}
+  const use=window.claude?.use;
+  if(!use){
+    try{const r=await fetch('data/content.json',{cache:'no-cache'});const d=await r.json();
+      works=(d.works||[]).map(cleanW);steps=(d.steps||[]).map(cleanS);cats=cleanCats(d.cats)||cats;if(d.story)story={text:S(d.story.text),img:S(d.story.img)};
+    }catch(_){}
+    renderCats();renderAll();route();
+    if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+    return;
+  }
+  const [d,u,a,dl,dk]=await Promise.all([use('db'),use('user'),use('assets'),use('downloads'),use('desktop')]);
+  db=d;assets=a;downloads=dl;
+  canEdit=!!(u&&await u.canEdit().catch(()=>false))&&!!db&&!!assets;
+  $('edChip').hidden=!canEdit;$('dlBtn').hidden=!downloads;$('addWork').hidden=$('addStep').hidden=$('manCats').hidden=!canEdit;
+  $('recursos').hidden=$('tabRes').hidden=!canEdit;
+  renderAll();if(!db)return;
+  db.collection('works').onSnapshot(s=>{works=s.docs.map(x=>cleanW({id:x.id,...(x.data()||{})}));renderCats();renderWorks();route()},()=>{});
+  db.doc('workmeta/cats').onSnapshot(s=>{const l=s.exists?cleanCats(s.data().list):null;if(l)cats=l;renderCats();renderWorks()},()=>{});
+  db.doc('story/main').onSnapshot(s=>{const d=s.exists?s.data():{};story={text:S(d.text),img:S(d.img)};renderStory()},()=>{});
+  db.collection('timeline').onSnapshot(s=>{steps=s.docs.map(x=>cleanS({id:x.id,...(x.data()||{})}));renderSteps()},()=>{});
+  if(canEdit){
+    db.collection('res').onSnapshot(s=>{res=s.docs.map(x=>cleanR({id:x.id,...(x.data()||{})})).filter(r=>r.asset||r.chunks.length);renderRes()},()=>{});
+    db.doc('resmeta/folders').onSnapshot(s=>{const l=s.exists&&Array.isArray(s.data().list)?s.data().list.map(S).filter(Boolean):[];folders=[...new Set([...DEF_FOLDERS,...l])];renderRes()},()=>{});
+  }
+})();
+}
+</script>
+</body>
+</html>
