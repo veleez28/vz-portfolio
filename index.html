@@ -213,8 +213,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 .det{margin:0;border-top:1px solid var(--line)}
 .det div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .det dt{color:var(--soft);font-size:14px}.det dd{margin:0}
-.shots{display:grid;gap:16px}
-.shots img{width:100%;display:block;padding:10px;border:1px solid rgba(216,200,171,.32);border-radius:24px;background:linear-gradient(150deg,#1d1a16,#0e0c0a);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.pv{display:grid;gap:18px}
+.phead h2{font-size:clamp(30px,4vw,48px);margin:6px 0 10px}
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center}
+.sframe{padding:10px;border:1px solid rgba(216,200,171,.32);border-radius:24px;background:linear-gradient(150deg,#1d1a16,#0e0c0a)}
+.sframe img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:16px;background:#0a0908}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid var(--sand2);background:rgba(12,11,10,.78);color:var(--sand);font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.cbtn:hover{background:var(--sand);color:#15120f}
+.cbtn.prev{left:18px}.cbtn.next{right:18px}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:34px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}
+.dot[aria-current=true]{background:var(--sand)}
+#cCount{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.ccap{margin:0;color:var(--soft);font-size:16px;line-height:1.65;max-width:80ch;min-height:3.3em}
+.ccap b{display:block;color:var(--sand);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(22px,2.4vw,28px);margin-bottom:4px}
+.pinfo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;border-top:1px solid var(--line);padding-top:20px}
+.pinfo p{margin:0;color:var(--soft);font-size:16px;white-space:pre-line}
+.pnav{justify-content:space-between}
+@media(max-width:760px){.pinfo{grid-template-columns:minmax(0,1fr)}.cbtn{display:none}}
+
 @media(max-width:820px){.spread{grid-template-columns:minmax(0,1fr)}.spread .txt{position:static}}
 .frm{max-width:760px;margin:0 auto;display:grid;gap:16px}
 .frm h2{font-size:clamp(36px,5vw,52px);line-height:1.05}
@@ -246,10 +267,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <div class="ov" id="view" role="dialog" aria-modal="true" aria-labelledby="pTitle">
   <div class="bar"><span id="pSec"></span><div class="cta"><button class="btn ghost sm" id="pEdit" hidden>Editar</button><button class="btn ghost sm" id="pDel" hidden>Eliminar</button><button class="btn ghost sm" data-close>Cerrar</button></div></div>
-  <div class="band"><div class="wrap spread">
-    <div class="txt"><span class="whoi" id="pWho"></span><h2 id="pTitle"></h2><div class="tags" id="pTags"></div><p id="pDesc"></p><dl class="det" id="pDet"></dl>
-      <div class="cta"><button class="btn ghost sm" id="prev">← Anterior</button><button class="btn sm" id="next">Siguiente →</button></div></div>
-    <div class="shots" id="pShots"></div>
+  <div class="band"><div class="wrap pv">
+    <div class="phead"><span class="whoi" id="pWho"></span><h2 id="pTitle"></h2><div class="tags" id="pTags"></div></div>
+    <div class="car">
+      <div class="track" id="pShots" aria-label="Imágenes del trabajo"></div>
+      <button class="cbtn prev" id="cPrev" aria-label="Imagen anterior">‹</button><button class="cbtn next" id="cNext" aria-label="Imagen siguiente">›</button>
+    </div>
+    <div class="cbar"><div class="dots" id="cDots"></div><span id="cCount"></span></div>
+    <p class="ccap" id="cCap" hidden></p>
+    <div class="pinfo"><p id="pDesc"></p><dl class="det" id="pDet"></dl></div>
+    <div class="cta pnav"><button class="btn ghost sm" id="prev">← Trabajo anterior</button><button class="btn sm" id="next">Siguiente trabajo →</button></div>
   </div></div>
 </div>
 
@@ -362,7 +389,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LOCAL={};
 const src=k=>{k=String(k);if(LOCAL[k])return LOCAL[k];return k.startsWith('data:image/')||k.includes('/')?k:'/_blob/'+encodeURIComponent(k)};
 const S=v=>String(v??'');
-const cleanW=v=>({id:S(v.id),sec:S(v.sec)||'ropa',title:S(v.title)||'Sin título',who:S(v.who),year:S(v.year),tags:Array.isArray(v.tags)?v.tags.map(S).filter(Boolean):[],desc:S(v.desc),det:Array.isArray(v.det)?v.det.filter(d=>d&&d.k&&d.v).map(d=>({k:S(d.k),v:S(d.v)})):[],imgs:Array.isArray(v.imgs)?v.imgs.map(S).filter(Boolean):[],created:Number(v.created)||0});
+const cleanW=v=>({id:S(v.id),sec:S(v.sec)||'ropa',title:S(v.title)||'Sin título',who:S(v.who),year:S(v.year),tags:Array.isArray(v.tags)?v.tags.map(S).filter(Boolean):[],desc:S(v.desc),det:Array.isArray(v.det)?v.det.filter(d=>d&&d.k&&d.v).map(d=>({k:S(d.k),v:S(d.v)})):[],imgs:Array.isArray(v.imgs)?v.imgs.map(S).filter(Boolean):[],caps:Array.isArray(v.caps)?v.caps.map(c=>({t:S(c&&c.t),d:S(c&&c.d)})):[],created:Number(v.created)||0});
 const cleanS=v=>({id:S(v.id),year:S(v.year),title:S(v.title),desc:S(v.desc),img:S(v.img),created:Number(v.created)||0});
 const cleanR=v=>({id:S(v.id),name:S(v.name)||'archivo',folder:S(v.folder)||DEF_FOLDERS[0],asset:S(v.asset),chunks:Array.isArray(v.chunks)?v.chunks.map(S).filter(Boolean):[],size:Number(v.size)||0,type:S(v.type),created:Number(v.created)||0});
 const embedded=document.getElementById('pv-data');
@@ -422,10 +449,13 @@ function show(i){
   $('pTags').innerHTML=w.tags.map(t=>`<span>${esc(t)}</span>`).join('');
   const det=[...w.det];if(w.year)det.push({k:'Año',v:w.year});
   $('pDet').innerHTML=det.map(d=>`<div><dt>${esc(d.k)}</dt><dd>${esc(d.v)}</dd></div>`).join('');$('pDet').hidden=!det.length;
-  $('pShots').innerHTML=w.imgs.map((k,j)=>`<img src="${esc(src(k))}" alt="${esc(w.title)}, imagen ${j+1}">`).join('');
   $('prev').hidden=$('next').hidden=order.length<2;$('pEdit').hidden=$('pDel').hidden=!canEdit;$('pDel').textContent='Eliminar';
-  open('view');if(location.hash!=='#'+w.id)history.replaceState(null,'','#'+w.id);
+  open('view');renderCar(w);if(location.hash!=='#'+w.id)history.replaceState(null,'','#'+w.id);
 }
+let slide=0;
+function renderCar(w){$('pShots').innerHTML=w.imgs.map((k,j)=>`<div class="slide"><div class="sframe"><img src="${esc(src(k))}" alt="${esc(w.title)}, imagen ${j+1}" ${j?'loading="lazy"':''}></div></div>`).join('');$('cDots').innerHTML=w.imgs.map((_,j)=>`<button class="dot" data-dot="${j}" aria-label="Imagen ${j+1}"></button>`).join('');const multi=w.imgs.length>1;$('cPrev').hidden=$('cNext').hidden=!multi;$('cDots').hidden=!multi;slide=0;$('pShots').scrollLeft=0;updCar()}
+function updCar(){const w=order[cur];if(!w)return;const n=w.imgs.length;$('cCount').textContent=n>1?`${slide+1} / ${n}`:'';const c=w.caps[slide];const has=!!(c&&(c.t||c.d));$('cCap').hidden=!has;$('cCap').innerHTML=has?`<b>${esc(c.t)}</b>${esc(c.d)}`:'';[...$('cDots').children].forEach((d,j)=>d.setAttribute('aria-current',String(j===slide)))}
+function goSlide(j){const n=order[cur]?.imgs.length||0;if(!n)return;slide=(j+n)%n;const s=$('pShots');s.scrollTo({left:s.clientWidth*slide,behavior:'smooth'});updCar()}
 function open(id){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));const v=$(id);v.classList.add('on');v.scrollTop=0;document.body.style.overflow='hidden'}
 function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));document.body.style.overflow='';if(order.some(w=>'#'+w.id===location.hash))history.replaceState(null,'','#trabajos')}
 function route(){const i=order.findIndex(w=>'#'+w.id===location.hash);if(i>=0)show(i)}
@@ -444,7 +474,10 @@ document.addEventListener('click',async e=>{
   const rd=t.closest('[data-rd]');if(rd){dlRes(res.find(r=>r.id===rd.dataset.rd),rd);return}
   const rx=t.closest('[data-rx]');if(rx){const id=rx.dataset.rx;if(delArm!=='r'+id){delArm='r'+id;renderRes();return}const r=res.find(x=>x.id===id);try{await db.collection('res').doc(id).delete();for(const a of [r?.asset,...(r?.chunks||[])].filter(Boolean))try{await assets.delete(a)}catch(_){}}catch(_){$('rMsg').textContent='No se pudo borrar.'}delArm=null;return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(!$('view').classList.contains('on'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(!$('view').classList.contains('on'))return;if(e.key==='ArrowRight')goSlide(slide+1);if(e.key==='ArrowLeft')goSlide(slide-1)});
+$('cPrev').addEventListener('click',()=>goSlide(slide-1));$('cNext').addEventListener('click',()=>goSlide(slide+1));
+$('cDots').addEventListener('click',e=>{const d=e.target.closest('[data-dot]');if(d)goSlide(+d.dataset.dot)});
+$('pShots').addEventListener('scroll',()=>{const s=$('pShots');if(!s.clientWidth)return;const j=Math.round(s.scrollLeft/s.clientWidth);if(j!==slide){slide=j;updCar()}},{passive:true});
 $('prev').addEventListener('click',()=>show((cur-1+order.length)%order.length));
 $('next').addEventListener('click',()=>show((cur+1)%order.length));
 $('copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pablovelez.creative@gmail.com');$('copyMail').textContent='¡Copiado!'}catch(_){$('copyMail').textContent='pablovelez.creative@gmail.com'}setTimeout(()=>$('copyMail').textContent='Copiar correo',2200)});
@@ -476,7 +509,7 @@ $('wf').addEventListener('submit',async e=>{
     for(let i=0;i<items.length;i++){const it=items[i];if(it.id){ids.push(it.id);continue}btn.textContent=`Subiendo ${i+1} de ${items.length}…`;const r=await assets.upload(await shrink(it.file));up.push(r.id);ids.push(r.id)}
     btn.textContent='Guardando…';
     const det=[0,1,2].map(i=>({k:$('dk'+i).value.trim(),v:$('dv'+i).value.trim()})).filter(d=>d.k&&d.v);
-    const body={sec:$('wSec').value,title,who:$('wWho').value.trim(),year:$('wYear').value.trim().slice(0,4),tags:$('wTags').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,8),desc:$('wDesc').value.trim(),det,imgs:ids,created:editW?.created||Date.now()};
+    const body={sec:$('wSec').value,title,who:$('wWho').value.trim(),year:$('wYear').value.trim().slice(0,4),tags:$('wTags').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,8),desc:$('wDesc').value.trim(),det,imgs:ids,caps:editW?.caps||[],created:editW?.created||Date.now()};
     await (editW?db.collection('works').doc(editW.id):db.collection('works').doc()).set(body);
     for(const id of (editW?.imgs||[]).filter(x=>!ids.includes(x)))try{await assets.delete(id)}catch(_){}
     closeAll();

@@ -94,14 +94,40 @@
         }
       ],
       "imgs": [
+        "img/works/vz-studio-app-cover.jpg",
         "img/works/vz-studio-1-escena.jpg",
         "img/works/vz-studio-2-editor.jpg",
         "img/works/vz-studio-3-showroom.jpg",
         "img/works/vz-studio-4-logos.jpg",
-        "img/works/vz-studio-5-exportar.jpg",
-        "img/works/vz-studio-app-cover.jpg"
+        "img/works/vz-studio-5-exportar.jpg"
       ],
-      "created": 1796762723245
+      "created": 1796762723245,
+      "caps": [
+        {
+          "t": "VZ Studio",
+          "d": "Mi app de escritorio para crear, presentar y exportar ropa de FiveM, todo en un mismo programa y sin necesidad de Blender."
+        },
+        {
+          "t": "Escenas con un clic",
+          "d": "En el showroom eliges una plantilla y cambian a la vez el fondo, las luces y la cámara: callejón neón, pasarela de noche, estudio blanco, podio dorado… El personaje se coloca solo y la imagen queda lista en 1920×1080."
+        },
+        {
+          "t": "Editor de texturas",
+          "d": "Aquí se diseña la prenda. Pintas sobre su plantilla (las piezas de tela desplegadas) con pinceles, capas, textos y logos, como en Photoshop, y a la derecha ves en 3D al momento dónde cae cada cosa sobre la camiseta."
+        },
+        {
+          "t": "Showroom 3D: prenda y material",
+          "d": "Pones la ropa sobre un personaje y combinas varias prendas en un conjunto. Para cada una eliges el tejido (algodón, tela gruesa, satén, nylon o cuero), el relieve de la tela y cuánto brilla."
+        },
+        {
+          "t": "Logos en 3D",
+          "d": "Añades tu logo o tu nombre como una pieza 3D de verdad, con grosor y bisel, en oro, plata, cromo o neón, y lo colocas encima, delante o detrás del personaje."
+        },
+        {
+          "t": "Exportar",
+          "d": "Descargas una imagen, un vídeo con giro de 360°, un GIF o un enlace 3D para el cliente, en horizontal, cuadrado o vertical y hasta 4K. También sale el pack listo para meter la prenda en un servidor de FiveM."
+        }
+      ]
     }
   ],
   "steps": [
