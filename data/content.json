@@ -34,5 +34,70 @@
     "img": "img/pablo-foto.jpg"
   },
   "works": [],
-  "steps": []
+  "steps": [
+    {
+      "id": "h1",
+      "year": "2023",
+      "title": "Mis primeros diseños",
+      "desc": "Con 15 años empiezo a diseñar ropa para servidores de FiveM con Photoshop, por pura afición.",
+      "img": "",
+      "created": 1000
+    },
+    {
+      "id": "h2",
+      "year": "2024",
+      "title": "Nacen VZ Community y VZ Studio",
+      "desc": "La comunidad empieza a reconocer mi trabajo. Creo VZ Community, mi comunidad, y VZ Studio, mi marca personal.",
+      "img": "",
+      "created": 1001
+    },
+    {
+      "id": "h3",
+      "year": "2025",
+      "title": "Vuelvo a tope",
+      "desc": "Después del verano retomo el diseño con más fuerza que nunca: ropa, mapeados, skins de armas, coches personalizados, intros, banners y logos. Lo comparto en TikTok y YouTube.",
+      "img": "",
+      "created": 1002
+    },
+    {
+      "id": "h4",
+      "year": "2026",
+      "title": "Lanzo mis cursos",
+      "desc": "Cursos de FiveM de ropa, mapeados, armas, intros, coches y cadenas. Unos 50 alumnos formados en pocos meses.",
+      "img": "",
+      "created": 1003
+    },
+    {
+      "id": "h5",
+      "year": "2026",
+      "title": "Más de 500 clientes",
+      "desc": "Trabajo para servidores y creadores de España, Puerto Rico y otros países.",
+      "img": "",
+      "created": 1004
+    },
+    {
+      "id": "h6",
+      "year": "2026",
+      "title": "Ropa real con Procreate",
+      "desc": "Empiezo a diseñar mis propias prendas reales bajo la marca VZ Studio.",
+      "img": "",
+      "created": 1005
+    },
+    {
+      "id": "h7",
+      "year": "2026",
+      "title": "FP en Marketing y Publicidad",
+      "desc": "Tras el Bachillerato, empiezo un Grado Superior de FP en Marketing y Publicidad en la Universidad Alfonso X el Sabio.",
+      "img": "",
+      "created": 1006
+    },
+    {
+      "id": "h8",
+      "year": "2026",
+      "title": "Lanzo la app VZ Studio",
+      "desc": "Mi propia aplicación para crear ropa de FiveM sin necesidad de Blender: editor de texturas, showroom 3D y exportación lista para el servidor.",
+      "img": "",
+      "created": 1007
+    }
+  ]
 }
