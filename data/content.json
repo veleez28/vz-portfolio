@@ -27,6 +27,10 @@
     {
       "id": "webs",
       "name": "Webs"
+    },
+    {
+      "id": "apps",
+      "name": "Apps y software"
     }
   ],
   "story": {
@@ -62,6 +66,37 @@
         "img/works/1796762173243-cchpho.jpg"
       ],
       "created": 1796762175240
+    },
+    {
+      "id": "vz-studio-app",
+      "sec": "apps",
+      "title": "VZ Studio, app para ropa de FiveM",
+      "who": "Proyecto propio",
+      "year": "2026",
+      "tags": [
+        "App de escritorio",
+        "FiveM",
+        "3D"
+      ],
+      "desc": "Mi propia aplicación para crear ropa personalizada de FiveM sin necesidad de dominar Blender. Reúne en un solo programa todo el proceso: aplicar el diseño sobre la prenda, presentarla como en una sesión de fotos y exportarla lista para meterla en un servidor.\n\nGran parte del código lo desarrollé apoyándome en la inteligencia artificial, pero la idea, el diseño de la app y cada decisión nacen de mis años creando ropa para FiveM y de saber exactamente qué necesita un creador.",
+      "det": [
+        {
+          "k": "Tipo",
+          "v": "App de escritorio"
+        },
+        {
+          "k": "Funciones",
+          "v": "Editor de texturas, showroom 3D y exportación para FiveM"
+        },
+        {
+          "k": "Desarrollo",
+          "v": "Con ayuda de IA y mi experiencia en FiveM"
+        }
+      ],
+      "imgs": [
+        "img/works/vz-studio-app-cover.jpg"
+      ],
+      "created": 1796762723245
     }
   ],
   "steps": [
