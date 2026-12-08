@@ -350,7 +350,8 @@ const APP_ICON='';
 const DEF_FOLDERS=['Logos de la marca','Diseños','Mockups','Texturas y patrones'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const src=k=>{k=String(k);return k.startsWith('data:image/')||k.includes('/')?k:'/_blob/'+encodeURIComponent(k)};
+const LOCAL={};
+const src=k=>{k=String(k);if(LOCAL[k])return LOCAL[k];return k.startsWith('data:image/')||k.includes('/')?k:'/_blob/'+encodeURIComponent(k)};
 const S=v=>String(v??'');
 const cleanW=v=>({id:S(v.id),sec:S(v.sec)||'ropa',title:S(v.title)||'Sin título',who:S(v.who),year:S(v.year),tags:Array.isArray(v.tags)?v.tags.map(S).filter(Boolean):[],desc:S(v.desc),det:Array.isArray(v.det)?v.det.filter(d=>d&&d.k&&d.v).map(d=>({k:S(d.k),v:S(d.v)})):[],imgs:Array.isArray(v.imgs)?v.imgs.map(S).filter(Boolean):[],created:Number(v.created)||0});
 const cleanS=v=>({id:S(v.id),year:S(v.year),title:S(v.title),desc:S(v.desc),img:S(v.img),created:Number(v.created)||0});
@@ -578,17 +579,48 @@ $('dlBtn').addEventListener('click',async()=>{
   finally{btn.disabled=false;btn.textContent='Descargar mi web'}
 });
 
+/* ----- panel de admin en la web (Cloudflare + GitHub) ----- */
+function startAdmin(){
+  canEdit=true;
+  const content=()=>({cats,story,works,steps});
+  let q=Promise.resolve();
+  const save=()=>{const p=q.catch(()=>{}).then(async()=>{const r=await fetch('/api/content',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(content())});if(r.status===401){location.href='/admin/';throw {code:'auth'}}if(!r.ok)throw {code:'save'}});q=p;return p};
+  const refresh=()=>{renderCats();renderAll()};
+  const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  db={
+    collection(name){return{doc(id){id=id||newId();const list=()=>name==='works'?works:steps;const clean=name==='works'?cleanW:cleanS;return{id,
+      async set(body){const a=list();const o=clean({id,...body});const k=a.findIndex(x=>x.id===id);if(k>=0)a[k]=o;else a.push(o);refresh();await save()},
+      async delete(){const a=list();const k=a.findIndex(x=>x.id===id);if(k>=0)a.splice(k,1);refresh();await save()}}}}},
+    doc(path){return{async set(body){if(path==='workmeta/cats')cats=cleanCats(body.list)||cats;else if(path==='story/main')story={text:S(body.text),img:S(body.img)};refresh();await save()}}}
+  };
+  assets={
+    async upload(blob){const ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':blob.type==='image/gif'?'gif':'jpg';
+      const r=await fetch('/api/upload?ext='+ext,{method:'POST',body:blob});if(r.status===401){location.href='/admin/';throw {code:'auth'}}
+      if(!r.ok)throw {code:r.status===413?'too_large':'upload'};const {path}=await r.json();LOCAL[path]=URL.createObjectURL(blob);return {id:path,url:LOCAL[path]}},
+    async delete(path){if(!/^img\/works\//.test(path))return;await fetch('/api/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({path})})}
+  };
+  const chip=$('edChip');chip.hidden=false;
+  chip.querySelector('span').textContent='Solo tú ves los botones de editar. Cada cambio se guarda en GitHub y tu web se actualiza sola en 1 o 2 minutos.';
+  $('dlBtn').hidden=true;$('helpBtn').hidden=true;
+  const out=document.createElement('button');out.className='btn ghost sm';out.textContent='Cerrar sesión';
+  out.addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'})}catch(_){}location.href='/'});chip.appendChild(out);
+  $('addWork').hidden=$('addStep').hidden=$('manCats').hidden=false;
+}
+
 /* ----- arranque ----- */
 if(!embedded&&APP_ICON&&window.claude?.use){window.claude.use('desktop').then(dk=>{if(dk?.app?.dock)return dk.app.dock.setIcon(APP_ICON)}).catch(()=>{})}
 (async()=>{
   if(embedded){route();return}
   const use=window.claude?.use;
   if(!use){
-    try{const r=await fetch('data/content.json',{cache:'no-cache'});const d=await r.json();
-      works=(d.works||[]).map(cleanW);steps=(d.steps||[]).map(cleanS);cats=cleanCats(d.cats)||cats;if(d.story)story={text:S(d.story.text),img:S(d.story.img)};
-    }catch(_){}
+    let logged=false;
+    try{const r=await fetch('/api/me',{cache:'no-store'});if(r.ok)logged=!!(await r.json()).ok}catch(_){}
+    let d={};
+    try{d=await (await fetch(logged?'/api/content':'data/content.json',{cache:'no-store'})).json()}catch(_){}
+    works=(d.works||[]).map(cleanW);steps=(d.steps||[]).map(cleanS);cats=cleanCats(d.cats)||cats;if(d.story)story={text:S(d.story.text),img:S(d.story.img)};
+    if(logged)startAdmin();
     renderCats();renderAll();route();
-    if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+    if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
     return;
   }
   const [d,u,a,dl,dk]=await Promise.all([use('db'),use('user'),use('assets'),use('downloads'),use('desktop')]);
