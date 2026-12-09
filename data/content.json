@@ -1,199 +1,230 @@
 {
-  "cats": [
-    {
-      "id": "ropa",
-      "name": "Ropa"
-    },
-    {
-      "id": "gaming",
-      "name": "Ropa para videojuegos"
-    },
-    {
-      "id": "3d",
-      "name": "Modelado y animación 3D"
-    },
-    {
-      "id": "branding",
-      "name": "Branding y logos"
-    },
-    {
-      "id": "anuncios",
-      "name": "Anuncios y carteles"
-    },
-    {
-      "id": "video",
-      "name": "Vídeos"
-    },
-    {
-      "id": "webs",
-      "name": "Webs"
-    },
-    {
-      "id": "apps",
-      "name": "Apps y software"
-    }
-  ],
-  "story": {
-    "text": "Empecé a diseñar con 15 años y hoy, con 18, es a lo que dedico mi día a día.\n\nTodo empezó en FiveM, una plataforma para jugar a GTA V en servidores de roleplay creados por la comunidad, donde cada jugador interpreta a un personaje en una ciudad virtual. Allí empecé diseñando ropa con Photoshop, por pura afición, hasta que la comunidad empezó a reconocer mi trabajo. Así nacieron VZ Community, mi comunidad, y VZ Studio, mi marca personal.\n\nTras un pequeño parón, en 2025 volví con más fuerza que nunca: ropa, mapeados, skins de armas, coches personalizados, intros, banners y logos. Lo compartía en TikTok y YouTube y la gente quería aprender, así que lancé mis propios cursos, con unos 50 alumnos formados.\n\nDespués creé VZ Studio, mi propia app para diseñar ropa de FiveM sin necesidad de Blender. Gran parte del código lo desarrollé apoyándome en la inteligencia artificial, pero la idea, el diseño y las decisiones nacen de todo lo que sé.\n\nHoy he trabajado con más de 500 clientes de España, Puerto Rico y otros países, y diseño también ropa real con Procreate. Terminé el Bachillerato y estudio un Grado Superior de FP en Marketing y Publicidad en la Universidad Alfonso X el Sabio.\n\nSoy creativo, proactivo y necesito estar siempre creando algo. Esto es solo el principio.",
-    "img": "img/pablo-foto.jpg"
+ "cats": [
+  {
+   "id": "ropa",
+   "name": "Ropa"
   },
-  "works": [
+  {
+   "id": "gaming",
+   "name": "Ropa para videojuegos"
+  },
+  {
+   "id": "3d",
+   "name": "Modelado y animación 3D"
+  },
+  {
+   "id": "branding",
+   "name": "Branding y logos"
+  },
+  {
+   "id": "anuncios",
+   "name": "Anuncios y carteles"
+  },
+  {
+   "id": "video",
+   "name": "Vídeos"
+  },
+  {
+   "id": "webs",
+   "name": "Webs"
+  },
+  {
+   "id": "apps",
+   "name": "Apps y software"
+  }
+ ],
+ "story": {
+  "text": "Empecé a diseñar con 15 años y hoy, con 18, es a lo que dedico mi día a día.\n\nTodo empezó en FiveM, una plataforma para jugar a GTA V en servidores de roleplay creados por la comunidad, donde cada jugador interpreta a un personaje en una ciudad virtual. Allí empecé diseñando ropa con Photoshop, por pura afición, hasta que la comunidad empezó a reconocer mi trabajo. Así nacieron VZ Community, mi comunidad, y VZ Studio, mi marca personal.\n\nTras un pequeño parón, en 2025 volví con más fuerza que nunca: ropa, mapeados, skins de armas, coches personalizados, intros, banners y logos. Lo compartía en TikTok y YouTube y la gente quería aprender, así que lancé mis propios cursos, con unos 50 alumnos formados.\n\nDespués creé VZ Studio, mi propia app para diseñar ropa de FiveM sin necesidad de Blender. Gran parte del código lo desarrollé apoyándome en la inteligencia artificial, pero la idea, el diseño y las decisiones nacen de todo lo que sé.\n\nHoy he trabajado con más de 500 clientes de España, Puerto Rico y otros países, y diseño también ropa real con Procreate. Terminé el Bachillerato y estudio un Grado Superior de FP en Marketing y Publicidad en la Universidad Alfonso X el Sabio.\n\nSoy creativo, proactivo y necesito estar siempre creando algo. Esto es solo el principio.",
+  "img": "img/pablo-foto.jpg"
+ },
+ "works": [
+  {
+   "id": "plumifero-negro-vz",
+   "sec": "ropa",
+   "title": "Plumífero negro VZ Studio",
+   "who": "Marca propia",
+   "year": "2026",
+   "tags": [
+    "Plumífero",
+    "Streetwear"
+   ],
+   "desc": "Plumífero acolchado negro de mi marca VZ Studio, diseñado en Procreate. Delante, el logo en cursiva recorre las dos mangas en gris; detrás, una figura caminando sobre la estrella VZ y el logo bordado en el cuello.",
+   "det": [
     {
-      "id": "mxf5t3bcnpmlp",
-      "sec": "ropa",
-      "title": "Sudadera azul oscuro VZ Studio",
-      "who": "Marca propia",
-      "year": "2026",
-      "tags": [
-        "Sudadera"
-      ],
-      "desc": "",
-      "det": [
-        {
-          "k": "Prenda",
-          "v": "Sudadera"
-        },
-        {
-          "k": "Técnica",
-          "v": "Procreate"
-        },
-        {
-          "k": "Colores",
-          "v": "Azul oscuro"
-        }
-      ],
-      "imgs": [
-        "img/works/1796762173243-cchpho.jpg"
-      ],
-      "created": 1796762175240
+     "k": "Prenda",
+     "v": "Plumífero"
     },
     {
-      "id": "vz-studio-app",
-      "sec": "apps",
-      "title": "VZ Studio, app para ropa de FiveM",
-      "who": "Proyecto propio",
-      "year": "2026",
-      "tags": [
-        "App de escritorio",
-        "FiveM",
-        "3D"
-      ],
-      "desc": "Mi propia aplicación para crear ropa personalizada de FiveM sin necesidad de dominar Blender. Reúne en un solo programa todo el proceso: aplicar el diseño sobre la prenda en el editor de texturas, presentarla en el showroom 3D con escenas, materiales y logos, y exportarla en imagen, vídeo, GIF o lista para meterla en un servidor.\n\nGran parte del código lo desarrollé apoyándome en la inteligencia artificial, pero la idea, el diseño de la app y cada decisión nacen de mis años creando ropa para FiveM y de saber exactamente qué necesita un creador.",
-      "det": [
-        {
-          "k": "Tipo",
-          "v": "App de escritorio"
-        },
-        {
-          "k": "Funciones",
-          "v": "Editor de texturas, showroom 3D y exportación para FiveM"
-        },
-        {
-          "k": "Desarrollo",
-          "v": "Con ayuda de IA y mi experiencia en FiveM"
-        }
-      ],
-      "imgs": [
-        "img/works/vz-studio-portada.jpg",
-        "img/works/vz-studio-1-escena.jpg",
-        "img/works/vz-studio-2-editor.jpg",
-        "img/works/vz-studio-3-showroom.jpg",
-        "img/works/vz-studio-4-logos.jpg",
-        "img/works/vz-studio-5-exportar.jpg"
-      ],
-      "created": 1796762723245,
-      "caps": [
-        {
-          "t": "VZ Studio",
-          "d": "Mi app de escritorio para crear, presentar y exportar ropa de FiveM, todo en un mismo programa y sin necesidad de Blender."
-        },
-        {
-          "t": "Escenas con un clic",
-          "d": "En el showroom eliges una plantilla y cambian a la vez el fondo, las luces y la cámara: callejón neón, pasarela de noche, estudio blanco, podio dorado… El personaje se coloca solo y la imagen queda lista en 1920×1080."
-        },
-        {
-          "t": "Editor de texturas",
-          "d": "Aquí se diseña la prenda. Pintas sobre su plantilla (las piezas de tela desplegadas) con pinceles, capas, textos y logos, como en Photoshop, y a la derecha ves en 3D al momento dónde cae cada cosa sobre la camiseta."
-        },
-        {
-          "t": "Showroom 3D: prenda y material",
-          "d": "Pones la ropa sobre un personaje y combinas varias prendas en un conjunto. Para cada una eliges el tejido (algodón, tela gruesa, satén, nylon o cuero), el relieve de la tela y cuánto brilla."
-        },
-        {
-          "t": "Logos en 3D",
-          "d": "Añades tu logo o tu nombre como una pieza 3D de verdad, con grosor y bisel, en oro, plata, cromo o neón, y lo colocas encima, delante o detrás del personaje."
-        },
-        {
-          "t": "Exportar",
-          "d": "Descargas una imagen, un vídeo con giro de 360°, un GIF o un enlace 3D para el cliente, en horizontal, cuadrado o vertical y hasta 4K. También sale el pack listo para meter la prenda en un servidor de FiveM."
-        }
-      ]
+     "k": "Técnica",
+     "v": "Procreate"
+    },
+    {
+     "k": "Colores",
+     "v": "Negro y gris"
     }
-  ],
-  "steps": [
+   ],
+   "imgs": [
+    "img/works/vz-plumifero-negro.jpg"
+   ],
+   "created": 1796783004461,
+   "caps": []
+  },
+  {
+   "id": "mxf5t3bcnpmlp",
+   "sec": "ropa",
+   "title": "Sudadera azul oscuro VZ Studio",
+   "who": "Marca propia",
+   "year": "2026",
+   "tags": [
+    "Sudadera"
+   ],
+   "desc": "",
+   "det": [
     {
-      "id": "h1",
-      "year": "2023",
-      "title": "Mis primeros diseños",
-      "desc": "Con 15 años empiezo a diseñar ropa para servidores de FiveM con Photoshop, por pura afición.",
-      "img": "",
-      "created": 1000
+     "k": "Prenda",
+     "v": "Sudadera"
     },
     {
-      "id": "h2",
-      "year": "2024",
-      "title": "Nacen VZ Community y VZ Studio",
-      "desc": "La comunidad empieza a reconocer mi trabajo. Creo VZ Community, mi comunidad, y VZ Studio, mi marca personal.",
-      "img": "",
-      "created": 1001
+     "k": "Técnica",
+     "v": "Procreate"
     },
     {
-      "id": "h3",
-      "year": "2025",
-      "title": "Vuelvo a tope",
-      "desc": "Después del verano retomo el diseño con más fuerza que nunca: ropa, mapeados, skins de armas, coches personalizados, intros, banners y logos. Lo comparto en TikTok y YouTube.",
-      "img": "",
-      "created": 1002
-    },
-    {
-      "id": "h4",
-      "year": "2026",
-      "title": "Lanzo mis cursos",
-      "desc": "Cursos de FiveM de ropa, mapeados, armas, intros, coches y cadenas. Unos 50 alumnos formados en pocos meses.",
-      "img": "",
-      "created": 1003
-    },
-    {
-      "id": "h5",
-      "year": "2026",
-      "title": "Más de 500 clientes",
-      "desc": "Trabajo para servidores y creadores de España, Puerto Rico y otros países.",
-      "img": "",
-      "created": 1004
-    },
-    {
-      "id": "h6",
-      "year": "2026",
-      "title": "Ropa real con Procreate",
-      "desc": "Empiezo a diseñar mis propias prendas reales bajo la marca VZ Studio.",
-      "img": "",
-      "created": 1005
-    },
-    {
-      "id": "h7",
-      "year": "2026",
-      "title": "FP en Marketing y Publicidad",
-      "desc": "Tras el Bachillerato, empiezo un Grado Superior de FP en Marketing y Publicidad en la Universidad Alfonso X el Sabio.",
-      "img": "",
-      "created": 1006
-    },
-    {
-      "id": "h8",
-      "year": "2026",
-      "title": "Lanzo la app VZ Studio",
-      "desc": "Mi propia aplicación para crear ropa de FiveM sin necesidad de Blender: editor de texturas, showroom 3D y exportación lista para el servidor.",
-      "img": "",
-      "created": 1007
+     "k": "Colores",
+     "v": "Azul oscuro"
     }
-  ]
+   ],
+   "imgs": [
+    "img/works/1796762173243-cchpho.jpg"
+   ],
+   "created": 1796762175240
+  },
+  {
+   "id": "vz-studio-app",
+   "sec": "apps",
+   "title": "VZ Studio, app para ropa de FiveM",
+   "who": "Proyecto propio",
+   "year": "2026",
+   "tags": [
+    "App de escritorio",
+    "FiveM",
+    "3D"
+   ],
+   "desc": "Mi propia aplicación para crear ropa personalizada de FiveM sin necesidad de dominar Blender. Reúne en un solo programa todo el proceso: aplicar el diseño sobre la prenda en el editor de texturas, presentarla en el showroom 3D con escenas, materiales y logos, y exportarla en imagen, vídeo, GIF o lista para meterla en un servidor.\n\nGran parte del código lo desarrollé apoyándome en la inteligencia artificial, pero la idea, el diseño de la app y cada decisión nacen de mis años creando ropa para FiveM y de saber exactamente qué necesita un creador.",
+   "det": [
+    {
+     "k": "Tipo",
+     "v": "App de escritorio"
+    },
+    {
+     "k": "Funciones",
+     "v": "Editor de texturas, showroom 3D y exportación para FiveM"
+    },
+    {
+     "k": "Desarrollo",
+     "v": "Con ayuda de IA y mi experiencia en FiveM"
+    }
+   ],
+   "imgs": [
+    "img/works/vz-studio-portada.jpg",
+    "img/works/vz-studio-1-escena.jpg",
+    "img/works/vz-studio-2-editor.jpg",
+    "img/works/vz-studio-3-showroom.jpg",
+    "img/works/vz-studio-4-logos.jpg",
+    "img/works/vz-studio-5-exportar.jpg"
+   ],
+   "created": 1796762723245,
+   "caps": [
+    {
+     "t": "VZ Studio",
+     "d": "Mi app de escritorio para crear, presentar y exportar ropa de FiveM, todo en un mismo programa y sin necesidad de Blender."
+    },
+    {
+     "t": "Escenas con un clic",
+     "d": "En el showroom eliges una plantilla y cambian a la vez el fondo, las luces y la cámara: callejón neón, pasarela de noche, estudio blanco, podio dorado… El personaje se coloca solo y la imagen queda lista en 1920×1080."
+    },
+    {
+     "t": "Editor de texturas",
+     "d": "Aquí se diseña la prenda. Pintas sobre su plantilla (las piezas de tela desplegadas) con pinceles, capas, textos y logos, como en Photoshop, y a la derecha ves en 3D al momento dónde cae cada cosa sobre la camiseta."
+    },
+    {
+     "t": "Showroom 3D: prenda y material",
+     "d": "Pones la ropa sobre un personaje y combinas varias prendas en un conjunto. Para cada una eliges el tejido (algodón, tela gruesa, satén, nylon o cuero), el relieve de la tela y cuánto brilla."
+    },
+    {
+     "t": "Logos en 3D",
+     "d": "Añades tu logo o tu nombre como una pieza 3D de verdad, con grosor y bisel, en oro, plata, cromo o neón, y lo colocas encima, delante o detrás del personaje."
+    },
+    {
+     "t": "Exportar",
+     "d": "Descargas una imagen, un vídeo con giro de 360°, un GIF o un enlace 3D para el cliente, en horizontal, cuadrado o vertical y hasta 4K. También sale el pack listo para meter la prenda en un servidor de FiveM."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "h1",
+   "year": "2023",
+   "title": "Mis primeros diseños",
+   "desc": "Con 15 años empiezo a diseñar ropa para servidores de FiveM con Photoshop, por pura afición.",
+   "img": "",
+   "created": 1000
+  },
+  {
+   "id": "h2",
+   "year": "2024",
+   "title": "Nacen VZ Community y VZ Studio",
+   "desc": "La comunidad empieza a reconocer mi trabajo. Creo VZ Community, mi comunidad, y VZ Studio, mi marca personal.",
+   "img": "",
+   "created": 1001
+  },
+  {
+   "id": "h3",
+   "year": "2025",
+   "title": "Vuelvo a tope",
+   "desc": "Después del verano retomo el diseño con más fuerza que nunca: ropa, mapeados, skins de armas, coches personalizados, intros, banners y logos. Lo comparto en TikTok y YouTube.",
+   "img": "",
+   "created": 1002
+  },
+  {
+   "id": "h4",
+   "year": "2026",
+   "title": "Lanzo mis cursos",
+   "desc": "Cursos de FiveM de ropa, mapeados, armas, intros, coches y cadenas. Unos 50 alumnos formados en pocos meses.",
+   "img": "",
+   "created": 1003
+  },
+  {
+   "id": "h5",
+   "year": "2026",
+   "title": "Más de 500 clientes",
+   "desc": "Trabajo para servidores y creadores de España, Puerto Rico y otros países.",
+   "img": "",
+   "created": 1004
+  },
+  {
+   "id": "h6",
+   "year": "2026",
+   "title": "Ropa real con Procreate",
+   "desc": "Empiezo a diseñar mis propias prendas reales bajo la marca VZ Studio.",
+   "img": "",
+   "created": 1005
+  },
+  {
+   "id": "h7",
+   "year": "2026",
+   "title": "FP en Marketing y Publicidad",
+   "desc": "Tras el Bachillerato, empiezo un Grado Superior de FP en Marketing y Publicidad en la Universidad Alfonso X el Sabio.",
+   "img": "",
+   "created": 1006
+  },
+  {
+   "id": "h8",
+   "year": "2026",
+   "title": "Lanzo la app VZ Studio",
+   "desc": "Mi propia aplicación para crear ropa de FiveM sin necesidad de Blender: editor de texturas, showroom 3D y exportación lista para el servidor.",
+   "img": "",
+   "created": 1007
+  }
+ ]
 }
