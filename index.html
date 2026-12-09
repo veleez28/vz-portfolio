@@ -175,7 +175,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rmsg{color:var(--soft);font-size:14px;margin:12px 0 0}
 </style>
 <section class="band" id="recursos" hidden><div class="wrap">
-  <div class="shead"><div><h2 class="script">Recursos</h2><p>Tu archivo privado: logos de la marca, diseños en PNG, mockups y todo lo que usas para hacer tus prendas. Solo lo ves tú y no sale en la web que descargas.</p></div><div class="cta"><button class="btn ghost" id="addFolder">+ Carpeta</button><button class="btn" id="addFiles">+ Subir archivos</button></div></div>
+  <div class="shead"><div><h2 class="script">Recursos</h2><p>Tu archivo privado: logos de la marca, diseños en PNG, mockups y todo lo que usas para hacer tus prendas. Solo lo ves tú cuando entras con tu cuenta: se guarda aparte en Cloudflare, nunca en GitHub ni en la web pública.</p></div><div class="cta"><button class="btn ghost" id="addFolder">+ Carpeta</button><button class="btn" id="addFiles">+ Subir archivos</button></div></div>
   <div class="chips" id="rChips" role="group" aria-label="Carpetas"></div>
   <div class="rtools"><input id="rSearch" type="search" placeholder="Buscar por nombre…" aria-label="Buscar archivos"></div>
   <div class="files" id="rGrid"></div>
@@ -314,7 +314,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="band"><form class="frm" id="rf" novalidate>
     <h2 class="script" id="rfT">Subir archivos</h2>
     <label>Carpeta<select id="rFolder"></select></label>
-    <label class="drop" for="rFiles"><b>Elige los archivos</b><span>Cualquier archivo: PSD, AI, PNG, JPG, SVG, PDF, ZIP, vídeos o fuentes. Las imágenes y PDF hasta 20 MB; los PSD y demás formatos se guardan intactos y se descargan igual que los subiste.</span><input type="file" id="rFiles" multiple hidden></label>
+    <label class="drop" for="rFiles"><b>Elige los archivos</b><span>Cualquier archivo: PSD, AI, PNG, JPG, SVG, PDF, ZIP, vídeos o fuentes. Sin límite práctico de tamaño: los PSD y demás formatos se guardan intactos y se descargan igual que los subiste.</span><input type="file" id="rFiles" multiple hidden></label>
     <div class="flist" id="rList"></div>
     <p class="err" id="rErr" role="alert"></p>
     <div class="cta"><button class="btn" id="rSave" type="submit">Subir</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
@@ -431,7 +431,7 @@ function renderRes(){
   $('rFolder').innerHTML=all.map(f=>`<option ${f===rFilter?'selected':''}>${esc(f)}</option>`).join('');
   const q=$('rSearch').value.trim().toLowerCase();
   const shown=res.filter(r=>(rFilter==='todo'||r.folder===rFilter)&&(!q||r.name.toLowerCase().includes(q))).sort((a,b)=>b.created-a.created);
-  $('rGrid').innerHTML=shown.length?shown.map(r=>`<div class="file"><div class="th">${/^image\//.test(r.type)?`<img src="${esc(src(r.asset))}" alt="" loading="lazy">`:`<span>${esc(ext(r.name).toUpperCase()||'ARCHIVO')}</span>`}</div><div class="meta"><b>${esc(r.name)}</b><small>${esc(r.folder)} · ${kb(r.size)}</small></div><div class="acts"><button data-rd="${esc(r.id)}">Descargar</button><button data-rx="${esc(r.id)}">${delArm==='r'+r.id?'¿Seguro?':'Borrar'}</button></div></div>`).join('')
+  $('rGrid').innerHTML=shown.length?shown.map(r=>`<div class="file"><div class="th">${/^image\/(png|jpeg|webp|gif)$/.test(r.type)?`<img src="${esc(src(r.asset))}" alt="" loading="lazy">`:`<span>${esc(ext(r.name).toUpperCase()||'ARCHIVO')}</span>`}</div><div class="meta"><b>${esc(r.name)}</b><small>${esc(r.folder)} · ${kb(r.size)}</small></div><div class="acts"><button data-rd="${esc(r.id)}">Descargar</button><button data-rx="${esc(r.id)}">${delArm==='r'+r.id?'¿Seguro?':'Borrar'}</button></div></div>`).join('')
    :`<div class="empty" style="grid-column:1/-1"><span class="script">${q?'Sin resultados':'Carpeta vacía'}</span><span>${q?'Prueba con otro nombre.':'Sube aquí tus logos, diseños en PNG, mockups o texturas para tenerlos siempre a mano.'}</span></div>`;
 }
 function renderStory(){
@@ -472,7 +472,7 @@ document.addEventListener('click',async e=>{
   const se=t.closest('[data-se]');if(se){openS(steps.find(s=>s.id===se.dataset.se));return}
   const sd=t.closest('[data-sd]');if(sd){const id=sd.dataset.sd;if(delArm!=='s'+id){delArm='s'+id;renderSteps();return}const s=steps.find(x=>x.id===id);try{await db.collection('timeline').doc(id).delete();if(s?.img)try{await assets.delete(s.img)}catch(_){}}catch(_){}delArm=null;return}
   const rd=t.closest('[data-rd]');if(rd){dlRes(res.find(r=>r.id===rd.dataset.rd),rd);return}
-  const rx=t.closest('[data-rx]');if(rx){const id=rx.dataset.rx;if(delArm!=='r'+id){delArm='r'+id;renderRes();return}const r=res.find(x=>x.id===id);try{await db.collection('res').doc(id).delete();for(const a of [r?.asset,...(r?.chunks||[])].filter(Boolean))try{await assets.delete(a)}catch(_){}}catch(_){$('rMsg').textContent='No se pudo borrar.'}delArm=null;return}
+  const rx=t.closest('[data-rx]');if(rx){const id=rx.dataset.rx;if(delArm!=='r'+id){delArm='r'+id;renderRes();return}const r=res.find(x=>x.id===id);if(RES){try{await RES.del(id)}catch(_){$('rMsg').textContent='No se pudo borrar.'}delArm=null;return}try{await db.collection('res').doc(id).delete();for(const a of [r?.asset,...(r?.chunks||[])].filter(Boolean))try{await assets.delete(a)}catch(_){}}catch(_){$('rMsg').textContent='No se pudo borrar.'}delArm=null;return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(!$('view').classList.contains('on'))return;if(e.key==='ArrowRight')goSlide(slide+1);if(e.key==='ArrowLeft')goSlide(slide-1)});
 $('cPrev').addEventListener('click',()=>goSlide(slide-1));$('cNext').addEventListener('click',()=>goSlide(slide+1));
@@ -560,7 +560,7 @@ $('sf').addEventListener('submit',async e=>{
 $('addStep').addEventListener('click',()=>openS(null));
 
 /* ----- recursos ----- */
-let rPick=[];
+let rPick=[],RES=null;
 $('addFiles').addEventListener('click',()=>{rPick=[];$('rList').innerHTML='';$('rErr').textContent='';renderRes();open('rForm')});
 $('rFiles').addEventListener('change',e=>{rPick=[...rPick,...e.target.files];e.target.value='';$('rList').innerHTML=rPick.map(f=>`<span>${esc(f.name)} · ${kb(f.size)}</span>`).join('')});
 document.querySelector('label[for=rFiles]').addEventListener('drop',e=>{e.preventDefault();rPick=[...rPick,...e.dataTransfer.files];$('rList').innerHTML=rPick.map(f=>`<span>${esc(f.name)} · ${kb(f.size)}</span>`).join('')});
@@ -569,6 +569,8 @@ const TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp
 $('rf').addEventListener('submit',async e=>{
   e.preventDefault();if(!rPick.length){$('rErr').textContent='Elige al menos un archivo.';return}
   const folder=$('rFolder').value,btn=$('rSave');btn.disabled=true;const bad=[];
+  if(RES){await RES.upload(rPick,folder,btn,bad);btn.disabled=false;btn.textContent='Subir';
+    if(bad.length){$('rErr').textContent='No se subieron: '+bad.join(', ');rPick=[];$('rList').innerHTML=''}else{rFilter=folder;closeAll()}return}
   for(let i=0;i<rPick.length;i++){const f=rPick[i];const type=TYPES[ext(f.name)];
     btn.textContent=`Subiendo ${i+1} de ${rPick.length}…`;const up=[];
     try{
@@ -584,10 +586,10 @@ $('addFolder').addEventListener('click',()=>{$('fName').value='';$('fErr').textC
 $('ff').addEventListener('submit',async e=>{
   e.preventDefault();const n=$('fName').value.trim();if(!n){$('fErr').textContent='Ponle un nombre.';return}
   if(folders.includes(n)){$('fErr').textContent='Ya tienes una carpeta con ese nombre.';return}
-  try{await db.doc('resmeta/folders').set({list:[...folders,n]});rFilter=n;closeAll()}catch(_){$('fErr').textContent='No se pudo crear la carpeta.'}
+  try{if(RES){await RES.folders([...folders,n]);rFilter=n;closeAll();return}await db.doc('resmeta/folders').set({list:[...folders,n]});rFilter=n;closeAll()}catch(_){$('fErr').textContent='No se pudo crear la carpeta.'}
 });
 async function dlRes(r,b){
-  if(!r)return;const old=b.textContent;b.textContent='…';
+  if(!r)return;if(RES){const a=document.createElement('a');a.href='/api/res/file?id='+encodeURIComponent(r.id);a.download=r.name;document.body.appendChild(a);a.click();a.remove();return}const old=b.textContent;b.textContent='…';
   try{let blob;
     if(r.chunks.length){const bufs=[];for(let p=0;p<r.chunks.length;p++){b.textContent=`${p+1}/${r.chunks.length}`;const s=await (await fetch(src(r.chunks[p]))).text();const bin=atob(s.trim());const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);bufs.push(u)}blob=new Blob(bufs)}
     else blob=await (await fetch(src(r.asset))).blob();
@@ -647,6 +649,32 @@ function startAdmin(){
   const out=document.createElement('button');out.className='btn ghost sm';out.textContent='Cerrar sesión';
   out.addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'})}catch(_){}location.href='/'});chip.appendChild(out);
   $('addWork').hidden=$('addStep').hidden=$('manCats').hidden=false;
+  startRes();
+}
+
+/* ----- recursos privados en Cloudflare (solo con sesión) ----- */
+function startRes(){
+  const PART=20*1048576;
+  const api=async(url,init)=>{const r=await fetch(url,init);if(r.status===401){location.href='/admin/';throw {code:'auth'}}if(!r.ok){let e={};try{e=await r.json()}catch(_){}throw {code:e.error||'error'}}return r.json()};
+  const newId=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,20);
+  const apply=d=>{res=(d.files||[]).map(f=>cleanR({...f,asset:'/api/res/file?id='+f.id+'&inline=1'}));folders=[...new Set([...DEF_FOLDERS,...(d.folders||[])])];renderRes()};
+  const load=async()=>{try{const d=await api('/api/res',{cache:'no-store'});
+    if(!d.storage){$('rMsg').innerHTML='Falta conectar el almacén privado en Cloudflare. Mientras tanto no se pueden subir archivos.';$('addFiles').disabled=$('addFolder').disabled=true;return}
+    $('addFiles').disabled=$('addFolder').disabled=false;$('rMsg').textContent='';apply(d)}catch(e){if(e.code!=='auth')$('rMsg').textContent='No se pudieron cargar tus recursos.'}};
+  RES={
+    async upload(files,folder,btn,bad){
+      for(let i=0;i<files.length;i++){const f=files[i],id=newId(),parts=Math.max(1,Math.ceil(f.size/PART));let sent=0;
+        try{for(let n=0;n<parts;n++){btn.textContent=parts>1?`Subiendo ${i+1} de ${files.length} (parte ${n+1} de ${parts})…`:`Subiendo ${i+1} de ${files.length}…`;
+            await api(`/api/res/part?id=${id}&n=${n}`,{method:'PUT',body:f.slice(n*PART,(n+1)*PART)});sent=n+1}
+          await api('/api/res/done',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,name:f.name,folder,size:f.size,type:f.type||'',parts})})}
+        catch(e){if(sent)try{await fetch('/api/res/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,parts:sent})})}catch(_){}bad.push(f.name)}}
+      await load()},
+    async del(id){await api('/api/res/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});await load()},
+    async folders(list){await api('/api/res/folders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({folders:list})});await load()}
+  };
+  res=[];renderRes();
+  $('recursos').hidden=$('tabRes').hidden=false;
+  load();
 }
 
 /* ----- arranque ----- */
