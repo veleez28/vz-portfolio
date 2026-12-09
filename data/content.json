@@ -39,6 +39,38 @@
  },
  "works": [
   {
+   "id": "figura-vz-personaje",
+   "sec": "3d",
+   "title": "Figura VZ, personaje de la marca",
+   "who": "Marca propia",
+   "year": "2026",
+   "tags": [
+    "Diseño de personaje",
+    "Figura",
+    "Designer toy"
+   ],
+   "desc": "El personaje de VZ Studio: una figura estilo designer toy cuya cabeza es la propia estrella de la marca, con los ojos afilados y el trazo de la cursiva marcado en relieve. Va vestido con lo que sería la ropa de la marca, sudadera oversize desgastada y cargo anchos, y lo dibujé en vista frontal, lateral, trasera y de perfil como hoja de referencia para modelarlo en 3D en Blender y convertirlo en figura o llavero.",
+   "det": [
+    {
+     "k": "Tipo",
+     "v": "Hoja de personaje (4 vistas)"
+    },
+    {
+     "k": "Herramientas",
+     "v": "Procreate y Blender"
+    },
+    {
+     "k": "Uso",
+     "v": "Figura y llavero de la marca"
+    }
+   ],
+   "imgs": [
+    "img/works/vz-figura-personaje.jpg"
+   ],
+   "created": 1796813304558,
+   "caps": []
+  },
+  {
    "id": "plumifero-negro-vz",
    "sec": "ropa",
    "title": "Plumífero negro VZ Studio",
