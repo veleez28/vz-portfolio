@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#inicio"><img src="img/vz-star.png" alt="VZ Studio"><span>Pablo Vélez</span></a>
-  <nav class="tabs" id="tabs"><a href="#trabajos">Trabajos</a><a href="#historia">Mi historia</a><a href="#trayectoria">Trayectoria</a><a href="#recursos" class="lock" id="tabRes" hidden>Recursos</a><a href="#contacto">Contacto</a></nav>
+  <nav class="tabs" id="tabs"><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#historia">Mi historia</a><a href="#trayectoria">Trayectoria</a><a href="#recursos" class="lock" id="tabRes" hidden>Recursos</a><a href="#contacto">Contacto</a></nav>
 </div></header>
 
 <style>
@@ -85,10 +85,10 @@ button,input,select,textarea{font:inherit;color:inherit}
     <img class="wordmark" src="img/vz-wordmark-v2.png" alt="VZ Studio">
     <div class="who">
       <div>
-        <div class="me"><img class="avatar" src="img/pablo-foto-avatar.jpg" alt="Pablo Vélez" width="68" height="68"><h1>Pablo Vélez</h1></div>
+        <div class="me"><img class="avatar" src="img/pablo-foto-avatar-v2.jpg" alt="Pablo Vélez" width="68" height="68"><h1>Pablo Vélez</h1></div>
         <p>Diseñador y modelador 3D. Ropa personalizada, prendas para videojuegos, branding y piezas visuales para marcas.</p>
       </div>
-      <div class="figs"><div><b>4</b><span>años diseñando</span></div><div><b>+500</b><span>clientes</span></div><div id="fWorks" hidden><b id="nWorks">0</b><span>proyectos</span></div></div>
+      <div class="figs"><div><b>4</b><span>años diseñando</span></div><div><b>+500</b><span>clientes</span></div><div><b>+50</b><span>alumnos</span></div></div>
     </div>
     <div class="cta"><a class="btn" href="#trabajos">Ver trabajos</a><a class="btn ghost" href="#contacto">Contactar</a></div>
     <div class="edchip" id="edChip" hidden><b>Modo editor</b><span>Los botones de añadir, editar y la sección Recursos solo los ves tú.</span><button class="btn sm" id="dlBtn">Descargar mi web</button><button class="btn ghost sm" id="helpBtn">Cómo publicarla</button></div>
@@ -137,6 +137,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(min-width:761px){.frame{position:sticky;top:96px}}
 @media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.svc article{position:relative;display:grid;gap:6px;align-content:start;padding:18px 18px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(216,200,171,.06),rgba(216,200,171,.012));transition:border-color .25s,transform .25s}
+.svc article:hover{border-color:rgba(216,200,171,.4);transform:translateY(-2px)}
+.svc .n{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--sand);font-size:24px;line-height:1;opacity:.8}
+.svc h3{font-size:18px;margin:6px 0 0}
+.svc p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
+.svc-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border:1px dashed var(--brown);border-radius:16px;color:var(--soft)}
+.svc-cta b{color:var(--ink);font-weight:600}
+</style>
+<section class="band" id="servicios" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="shead"><div><h2 class="script">Qué ofrezco</h2><p>Todo lo que puedo hacer por tu servidor, tu marca o tu proyecto.</p></div></div>
+  <div class="svc" id="svc"></div>
+  <div class="svc-cta"><span><b>¿Tienes una idea?</b> Cuéntamela y te paso presupuesto sin compromiso.</span><a class="btn" href="#contacto">Pedir presupuesto</a></div>
+</div></section>
+
 <section class="band" id="historia" style="border-top:1px solid var(--line)"><div class="wrap">
   <div class="shead"><h2 class="script">Mi historia</h2><button class="btn ghost" id="editStory" hidden>Editar mi historia</button></div>
   <div id="storyBox"></div>
@@ -189,11 +205,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mail{font-size:clamp(20px,3.6vw,40px);font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--sand);justify-self:start;padding-bottom:4px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .foot img{height:44px;width:auto;opacity:.9}
+.socials{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.socials a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .2s,background .2s}
+.socials a:hover{border-color:var(--sand);background:rgba(216,200,171,.06)}
+.socials svg{width:20px;height:20px;fill:var(--sand);flex:none}
+.socials a small{color:var(--soft);font-weight:400}
 </style>
 <section class="band contact" id="contacto"><div class="wrap">
   <h2 class="script">Hablemos</h2>
   <a class="mail" href="mailto:pablovelez.creative@gmail.com">pablovelez.creative@gmail.com</a>
   <div class="cta"><button class="btn" id="copyMail">Copiar correo</button><a class="btn ghost" href="mailto:pablovelez.creative@gmail.com">Escribir un email</a></div>
+  <div class="socials" id="socials"></div>
   <div class="foot"><img src="img/vz-logo.png" alt="VZ Studio"><span>© <span id="yr">2026</span> Pablo Vélez · VZ Studio</span></div>
 </div></section>
 
@@ -321,6 +343,18 @@ button,input,select,textarea{font:inherit;color:inherit}
   </form></div>
 </div>
 
+<div class="ov" id="lForm" role="dialog" aria-modal="true" aria-labelledby="lfT">
+  <div class="bar"><span>Contacto</span><button class="btn ghost sm" data-close>Cancelar</button></div>
+  <div class="band"><form class="frm" id="lf" novalidate>
+    <h2 class="script" id="lfT">Tus enlaces</h2>
+    <label>Enlace de TikTok<input id="lTik" type="url" inputmode="url" placeholder="https://www.tiktok.com/@tuusuario"></label>
+    <label>Invitación de Discord<input id="lDis" type="url" inputmode="url" placeholder="https://discord.gg/..."></label>
+    <p class="hint">Deja uno vacío para que no salga en la web.</p>
+    <p class="err" id="lErr" role="alert"></p>
+    <div class="cta"><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>
+  </form></div>
+</div>
+
 <div class="ov" id="fForm" role="dialog" aria-modal="true" aria-labelledby="ffT">
   <div class="bar"><span>Recursos privados</span><button class="btn ghost sm" data-close>Cancelar</button></div>
   <div class="band"><form class="frm" id="ff" novalidate>
@@ -393,7 +427,7 @@ const cleanW=v=>({id:S(v.id),sec:S(v.sec)||'ropa',title:S(v.title)||'Sin título
 const cleanS=v=>({id:S(v.id),year:S(v.year),title:S(v.title),desc:S(v.desc),img:S(v.img),created:Number(v.created)||0});
 const cleanR=v=>({id:S(v.id),name:S(v.name)||'archivo',folder:S(v.folder)||DEF_FOLDERS[0],asset:S(v.asset),chunks:Array.isArray(v.chunks)?v.chunks.map(S).filter(Boolean):[],size:Number(v.size)||0,type:S(v.type),created:Number(v.created)||0});
 const embedded=document.getElementById('pv-data');
-let cats=DEF_CATS.map(c=>({id:c.id,name:c.name})),story={text:'',img:''},works=[],steps=[],res=[],folders=[...DEF_FOLDERS],canEdit=false,db=null,assets=null,downloads=null,order=[],cur=-1,wFilter='todo',rFilter='todo',delArm=null,editW=null,editS=null,items=[],sPick=null;
+let cats=DEF_CATS.map(c=>({id:c.id,name:c.name})),story={text:'',img:''},works=[],steps=[],res=[],folders=[...DEF_FOLDERS],canEdit=false,links={tiktok:'',discord:''},services=[],db=null,assets=null,downloads=null,order=[],cur=-1,wFilter='todo',rFilter='todo',delArm=null,editW=null,editS=null,items=[],sPick=null;
 const cleanCats=l=>Array.isArray(l)?l.filter(c=>c&&c.id&&c.name).map(c=>({id:S(c.id),name:S(c.name)})):null;
 if(embedded){try{const d=JSON.parse(embedded.textContent);works=(d.works||[]).map(cleanW);steps=(d.steps||[]).map(cleanS);cats=cleanCats(d.cats)||cats;if(d.story)story={text:S(d.story.text),img:S(d.story.img)}}catch(_){}}
 const catName=id=>(cats.find(c=>c.id===id)||{name:'Otros'}).name;
@@ -403,7 +437,6 @@ renderCats();
 
 function renderWorks(){
   const list=works.filter(w=>w.imgs.length).sort((a,b)=>(+b.year||0)-(+a.year||0)||b.created-a.created);
-  $('nWorks').textContent=list.length;$('fWorks').hidden=!list.length;
   const counts={};list.forEach(w=>counts[w.sec]=(counts[w.sec]||0)+1);
   const known=new Set(cats.map(c=>c.id));const extra=[...new Set(list.map(w=>w.sec).filter(s=>!known.has(s)))].map(id=>({id,name:'Otros'}));
   const secs=[...cats,...extra].filter(s=>counts[s.id]);
@@ -440,7 +473,16 @@ function renderStory(){
   $('storyBox').innerHTML=has?`<div class="story"><div class="txt">${esc(story.text)}</div>${story.img?`<figure class="frame"><img src="${esc(src(story.img))}" alt="Pablo Vélez"><figcaption>Pablo Vélez · VZ Studio</figcaption></figure>`:''}</div>`
    :`<div class="empty"><span class="script">Cuenta tu historia</span><span>Escribe cómo empezaste, qué haces ahora y qué te mueve. Puedes añadir una foto.</span><button class="btn" data-act="story">Escribir mi historia</button></div>`;
 }
-function renderAll(){renderWorks();renderStory();renderSteps();renderRes()}
+function renderAll(){renderWorks();renderServices();renderStory();renderSteps();renderLinks();renderRes()}
+function renderServices(){$('svc').innerHTML=services.map((x,i)=>`<article><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('');$('servicios').hidden=!services.length}
+const ICO={tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.2 7.2 0 0 1-4-1.2v6.3a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7V3h3z"/></svg>',discord:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.3 4l-.5 1a15.6 15.6 0 0 0-5.6 0L8.7 4a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13.2 1.4 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.6 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.8 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>'};
+const okLink=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||'');
+function renderLinks(){const out=[];
+  if(okLink(links.tiktok))out.push(`<a href="${esc(links.tiktok)}" target="_blank" rel="noopener">${ICO.tiktok}TikTok</a>`);
+  if(okLink(links.discord))out.push(`<a href="${esc(links.discord)}" target="_blank" rel="noopener">${ICO.discord}Discord <small>· VZ Community</small></a>`);
+  if(canEdit)out.push(`<button class="btn ghost sm" id="editLinks" type="button">Editar enlaces</button>`);
+  $('socials').innerHTML=out.join('');$('socials').hidden=!out.length;
+  const b=$('editLinks');if(b)b.addEventListener('click',()=>{$('lTik').value=links.tiktok;$('lDis').value=links.discord;$('lErr').textContent='';open('lForm')})}
 renderAll();
 
 function show(i){
@@ -480,6 +522,11 @@ $('cDots').addEventListener('click',e=>{const d=e.target.closest('[data-dot]');i
 $('pShots').addEventListener('scroll',()=>{const s=$('pShots');if(!s.clientWidth)return;const j=Math.round(s.scrollLeft/s.clientWidth);if(j!==slide){slide=j;updCar()}},{passive:true});
 $('prev').addEventListener('click',()=>show((cur-1+order.length)%order.length));
 $('next').addEventListener('click',()=>show((cur+1)%order.length));
+$('lf').addEventListener('submit',async e=>{e.preventDefault();
+  const t=$('lTik').value.trim(),d=$('lDis').value.trim();
+  if(t&&!/^https:\/\/(www\.|vm\.|m\.)?tiktok\.com\/\S+$/i.test(t)){$('lErr').textContent='El enlace de TikTok tiene que empezar por https://www.tiktok.com/';return}
+  if(d&&!/^https:\/\/(discord\.gg|(www\.)?discord\.com)\/\S+$/i.test(d)){$('lErr').textContent='El enlace de Discord tiene que empezar por https://discord.gg/';return}
+  try{await db.doc('site/links').set({tiktok:t,discord:d});closeAll()}catch(_){$('lErr').textContent='No se pudo guardar. Inténtalo otra vez.'}});
 $('copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('pablovelez.creative@gmail.com');$('copyMail').textContent='¡Copiado!'}catch(_){$('copyMail').textContent='pablovelez.creative@gmail.com'}setTimeout(()=>$('copyMail').textContent='Copiar correo',2200)});
 $('rSearch').addEventListener('input',renderRes);
 
@@ -626,7 +673,7 @@ $('dlBtn').addEventListener('click',async()=>{
 /* ----- panel de admin en la web (Cloudflare + GitHub) ----- */
 function startAdmin(){
   canEdit=true;
-  const content=()=>({cats,story,works,steps});
+  const content=()=>({cats,story,works,steps,links,services});
   let q=Promise.resolve();
   const save=()=>{const p=q.catch(()=>{}).then(async()=>{const r=await fetch('/api/content',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(content())});if(r.status===401){location.href='/admin/';throw {code:'auth'}}if(!r.ok)throw {code:'save'}});q=p;return p};
   const refresh=()=>{renderCats();renderAll()};
@@ -635,7 +682,7 @@ function startAdmin(){
     collection(name){return{doc(id){id=id||newId();const list=()=>name==='works'?works:steps;const clean=name==='works'?cleanW:cleanS;return{id,
       async set(body){const a=list();const o=clean({id,...body});const k=a.findIndex(x=>x.id===id);if(k>=0)a[k]=o;else a.push(o);refresh();await save()},
       async delete(){const a=list();const k=a.findIndex(x=>x.id===id);if(k>=0)a.splice(k,1);refresh();await save()}}}}},
-    doc(path){return{async set(body){if(path==='workmeta/cats')cats=cleanCats(body.list)||cats;else if(path==='story/main')story={text:S(body.text),img:S(body.img)};refresh();await save()}}}
+    doc(path){return{async set(body){if(path==='workmeta/cats')cats=cleanCats(body.list)||cats;else if(path==='story/main')story={text:S(body.text),img:S(body.img)};else if(path==='site/links')links={tiktok:S(body.tiktok),discord:S(body.discord)};refresh();await save()}}}
   };
   assets={
     async upload(blob){const ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':blob.type==='image/gif'?'gif':'jpg';
@@ -687,7 +734,7 @@ if(!embedded&&APP_ICON&&window.claude?.use){window.claude.use('desktop').then(dk
     try{const r=await fetch('/api/me',{cache:'no-store'});if(r.ok)logged=!!(await r.json()).ok}catch(_){}
     let d={};
     try{d=await (await fetch(logged?'/api/content':'data/content.json',{cache:'no-store'})).json()}catch(_){}
-    works=(d.works||[]).map(cleanW);steps=(d.steps||[]).map(cleanS);cats=cleanCats(d.cats)||cats;if(d.story)story={text:S(d.story.text),img:S(d.story.img)};
+    works=(d.works||[]).map(cleanW);steps=(d.steps||[]).map(cleanS);cats=cleanCats(d.cats)||cats;if(d.story)story={text:S(d.story.text),img:S(d.story.img)};if(d.links)links={tiktok:S(d.links.tiktok),discord:S(d.links.discord)};if(Array.isArray(d.services))services=d.services.map(x=>({t:S(x.t),d:S(x.d)})).filter(x=>x.t);
     if(logged)startAdmin();
     renderCats();renderAll();route();
     if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});

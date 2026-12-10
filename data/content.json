@@ -34,8 +34,8 @@
   }
  ],
  "story": {
-  "text": "Empecé a diseñar con 15 años y hoy, con 18, es a lo que dedico mi día a día.\n\nTodo empezó en FiveM, una plataforma para jugar a GTA V en servidores de roleplay creados por la comunidad, donde cada jugador interpreta a un personaje en una ciudad virtual. Allí empecé diseñando ropa con Photoshop, por pura afición, hasta que la comunidad empezó a reconocer mi trabajo. Así nacieron VZ Community, mi comunidad, y VZ Studio, mi marca personal.\n\nTras un pequeño parón, en 2025 volví con más fuerza que nunca: ropa, mapeados, skins de armas, coches personalizados, intros, banners y logos. Lo compartía en TikTok y YouTube y la gente quería aprender, así que lancé mis propios cursos, con unos 50 alumnos formados.\n\nDespués creé VZ Studio, mi propia app para diseñar ropa de FiveM sin necesidad de Blender. Gran parte del código lo desarrollé apoyándome en la inteligencia artificial, pero la idea, el diseño y las decisiones nacen de todo lo que sé.\n\nHoy he trabajado con más de 500 clientes de España, Puerto Rico y otros países, y diseño también ropa real con Procreate. Terminé el Bachillerato y estudio un Grado Superior de FP en Marketing y Publicidad en la Universidad Alfonso X el Sabio.\n\nSoy creativo, proactivo y necesito estar siempre creando algo. Esto es solo el principio.",
-  "img": "img/pablo-foto.jpg"
+  "text": "Tengo 18 años y llevo diseñando desde los 15.\n\nEmpecé en FiveM, el mundo de los servidores de roleplay de GTA V, haciendo ropa con Photoshop por pura afición. Lo que empezó como un hobby se ha convertido en mi forma de vida: hoy diseño para clientes de España, Puerto Rico y otros países, enseño lo que sé a otros creadores y tengo mi propia marca, VZ Studio.\n\nMe mueve crear. Me gusta coger una idea, darle mil vueltas y llevarla hasta el final, ya sea una prenda, un logo, una intro o una app entera. Por eso también estudio Marketing y Publicidad: para que lo que diseño no solo quede bien, sino que conecte con la gente y funcione.\n\nMi estilo es oscuro, elegante y con mucho detalle, y cada proyecto lo trato como si fuera mío. Soy creativo, proactivo y siempre estoy con algo nuevo entre manos. Esto es solo el principio.",
+  "img": "img/pablo-foto-v2.jpg"
  },
  "works": [
   {
@@ -291,6 +291,44 @@
    "desc": "Mi propia aplicación para crear ropa de FiveM sin necesidad de Blender: editor de texturas, showroom 3D y exportación lista para el servidor.",
    "img": "",
    "created": 1007
+  }
+ ],
+ "links": {
+  "tiktok": "",
+  "discord": "https://discord.gg/prxQsaJbdu"
+ },
+ "services": [
+  {
+   "t": "Ropa para FiveM",
+   "d": "Prendas personalizadas para servidores, bandas y streamers, listas para meter en el juego."
+  },
+  {
+   "t": "Mapeados",
+   "d": "Lobbies, zonas PvP y mapas a medida para que tu servidor tenga un sitio propio."
+  },
+  {
+   "t": "Armas y coches",
+   "d": "Skins de armas y vehículos personalizados con la estética de tu servidor."
+  },
+  {
+   "t": "Intros y vídeos",
+   "d": "Intros de servidor y vídeos promocionales en vertical para TikTok y redes."
+  },
+  {
+   "t": "Logos y branding",
+   "d": "Logos, banners y una identidad visual coherente para tu marca o tu servidor."
+  },
+  {
+   "t": "Diseño de ropa real",
+   "d": "Prendas para marcas de streetwear: diseño en Procreate, mockups y archivos listos para producir."
+  },
+  {
+   "t": "Webs y apps",
+   "d": "Webs a medida, tiendas y herramientas con un diseño cuidado y fácil de usar."
+  },
+  {
+   "t": "Cursos 1 a 1",
+   "d": "Aprende a hacer ropa, mapeados, armas, coches, intros y cadenas con clases y ayuda ilimitada."
   }
  ]
 }
