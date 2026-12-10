@@ -39,6 +39,38 @@
  },
  "works": [
   {
+   "id": "figura-vz-planeta",
+   "sec": "3d",
+   "title": "Figura VZ, versión planeta",
+   "who": "Marca propia",
+   "year": "2026",
+   "tags": [
+    "Diseño de personaje",
+    "Figura",
+    "Designer toy"
+   ],
+   "desc": "Nueva versión del personaje de VZ Studio, ahora en negro total y con un aire más espacial. La cabeza lleva picos inspirados en la estrella, un anillo de planeta alrededor y la estrella de cuatro puntas en la frente, con un pequeño destello que la hace brillar. Viste sudadera oversize desgastada, cargo anchos y zapatillas, y está dibujado en cuatro vistas, de frente, de lado y de espaldas, como hoja de referencia para modelarlo en Blender y llevarlo a figura o llavero.",
+   "det": [
+    {
+     "k": "Tipo",
+     "v": "Hoja de personaje (4 vistas)"
+    },
+    {
+     "k": "Herramientas",
+     "v": "Procreate y Blender"
+    },
+    {
+     "k": "Uso",
+     "v": "Figura y llavero de la marca"
+    }
+   ],
+   "imgs": [
+    "img/works/vz-figura-planeta.jpg"
+   ],
+   "created": 1796893456381,
+   "caps": []
+  },
+  {
    "id": "figura-vz-personaje",
    "sec": "3d",
    "title": "Figura VZ, personaje de la marca",
