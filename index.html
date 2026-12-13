@@ -110,7 +110,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <div>
         <div class="me"><img class="avatar" src="img/pablo-foto-avatar-v2.jpg" alt="Pablo Vélez" width="68" height="68"><h1>Pablo Vélez</h1></div>
         <p class="tag">Diseño ropa, marcas y mundos en 3D <em>que se recuerdan.</em></p>
-        <p>Diseñador y modelador 3D: de prendas para videojuegos a streetwear real, branding y piezas visuales para marcas.</p>
+        <p>Diseñador y modelador 3D en Madrid. Ayudo a servidores, creadores y marcas a tener una imagen propia: de la ropa para videojuegos al streetwear real.</p>
       </div>
       <div class="figs"><div><b data-count="4">4</b><span>años diseñando</span></div><div><b data-count="500" data-pre="+">+500</b><span>clientes</span></div><div><b data-count="50" data-pre="+">+50</b><span>alumnos</span></div></div>
     </div>
@@ -119,6 +119,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="trk" id="mq"></div></div>
+<section class="band manifesto"><div class="wrap">
+  <p>Llevo <em>cuatro años</em> convirtiendo ideas en prendas, mundos y marcas. Primero dentro de <em>GTA</em>; ahora, también <em>en la calle</em>. Cada proyecto lleva mi firma: oscuro, elegante y cuidado <em>hasta el último detalle.</em></p>
+</div></section>
 
 <style>
 .shead{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(16px,2.4vw,26px)}
@@ -148,7 +151,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .empty .script{font-size:34px;line-height:1.1}
 </style>
 <section class="band" id="trabajos"><div class="wrap">
-  <div class="shead"><div><h2 class="script">Trabajos</h2><p>Mis diseños ordenados por categorías.</p></div><div class="cta"><button class="btn ghost" id="manCats" hidden>Categorías</button><button class="btn" id="addWork" hidden>+ Añadir trabajo</button></div></div>
+  <div class="shead"><div><span class="lbl">(01) — Trabajo seleccionado</span><h2 class="script">Trabajos</h2><p>Ropa, 3D, apps y marca propia. Una selección de lo que más me representa.</p></div><div class="cta"><button class="btn ghost" id="manCats" hidden>Categorías</button><button class="btn" id="addWork" hidden>+ Añadir trabajo</button></div></div>
   <div class="chips" id="wChips" role="group" aria-label="Filtrar trabajos"></div>
   <div class="grid" id="wGrid"></div>
 </div></section>
@@ -183,7 +186,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .svc-cta b{color:var(--ink);font-weight:600}
 </style>
 <section class="band" id="servicios" style="border-top:1px solid var(--line)"><div class="wrap">
-  <div class="shead"><div><h2 class="script">Qué ofrezco</h2><p>Todo lo que puedo hacer por tu servidor, tu marca o tu proyecto.</p></div></div>
+  <div class="shead"><div><span class="lbl">(02) — Servicios</span><h2 class="script">Qué puedo hacer por ti</h2><p>Para tu servidor, tu marca o tu idea: una imagen propia, cuidada al detalle y que nadie más tiene.</p></div></div>
   <div class="svc" id="svc"></div>
   <div class="proc">
     <h3 class="script">Cómo trabajo</h3>
@@ -198,7 +201,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </div></section>
 
 <section class="band" id="historia" style="border-top:1px solid var(--line)"><div class="wrap">
-  <div class="shead"><h2 class="script">Mi historia</h2><button class="btn ghost" id="editStory" hidden>Editar mi historia</button></div>
+  <div class="shead"><div><span class="lbl">(03) — Sobre mí</span><h2 class="script">Mi historia</h2></div><button class="btn ghost" id="editStory" hidden>Editar mi historia</button></div>
   <div id="storyBox"></div>
 </div></section>
 
@@ -214,7 +217,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .step .ed{display:flex;gap:8px;margin-top:8px}
 </style>
 <section class="band" id="trayectoria" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
-  <div class="shead"><div><h2 class="script">Trayectoria</h2><p>Mi recorrido en estos 4 años como diseñador y modelador 3D.</p></div><button class="btn" id="addStep" hidden>+ Añadir hito</button></div>
+  <div class="shead"><div><span class="lbl">(04) — Recorrido</span><h2 class="script">Trayectoria</h2><p>Cuatro años, del primer diseño para GTA a la ropa real.</p></div><button class="btn" id="addStep" hidden>+ Añadir hito</button></div>
   <div class="tl" id="tl"></div>
 </div></section>
 
@@ -249,6 +252,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mail{font-size:clamp(20px,3.6vw,40px);font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--sand);justify-self:start;padding-bottom:4px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .foot img{height:44px;width:auto;opacity:.9}
+.lbl{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);margin-bottom:10px;font-weight:600}
+.manifesto{border-bottom:1px solid var(--line);padding-block:clamp(44px,8vw,110px)}
+.manifesto p{margin:0;font-size:clamp(24px,3.6vw,46px);line-height:1.22;letter-spacing:-.015em;font-weight:500;color:var(--soft);max-width:28ch}
+.manifesto em{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--sand);font-weight:500}
+.sig{display:block;width:100%;height:auto;opacity:.08;margin:clamp(30px,6vw,70px) 0 -1%;pointer-events:none}
 .contact .kick{margin:0;color:var(--soft);font-size:17px}
 .contact .script.big{font-size:clamp(46px,8vw,112px);line-height:.98;letter-spacing:-.02em}
 .totop{color:var(--soft);text-decoration:none}.totop:hover{color:var(--sand)}
@@ -259,11 +267,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .socials a small{color:var(--soft);font-weight:400}
 </style>
 <section class="band contact" id="contacto"><div class="wrap">
+  <span class="lbl">(05) — Contacto</span>
   <p class="kick">¿Tienes un proyecto en mente?</p>
   <h2 class="script big">Creemos algo<br>que se recuerde.</h2>
   <a class="mail" href="mailto:pablovelez.creative@gmail.com">pablovelez.creative@gmail.com</a>
   <div class="cta"><button class="btn" id="copyMail">Copiar correo</button><a class="btn ghost" href="mailto:pablovelez.creative@gmail.com">Escribir un email</a></div>
   <div class="socials" id="socials"></div>
+  <img class="sig" src="img/vz-wordmark-v3.png" alt="" aria-hidden="true">
   <div class="foot"><img src="img/vz-logo.png" alt="VZ Studio"><span>© <span id="yr">2026</span> Pablo Vélez · VZ Studio</span><a class="totop" href="#inicio">Volver arriba ↑</a></div>
 </div></section>
 
@@ -816,7 +826,7 @@ if(!embedded&&APP_ICON&&window.claude?.use){window.claude.use('desktop').then(dk
   const runCount=el=>{const n=+el.dataset.count,pre=el.dataset.pre||'';if(reduce){el.textContent=pre+n;return}const t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(n*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
   // aparición al hacer scroll
   const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');if(el.dataset.count)runCount(el);io.unobserve(el)}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
-  const watch=()=>{if(!io||reduce)return;document.querySelectorAll('.shead,.card,.svc article,.proc li,.story>*,.tl>*,.contact .wrap>*:not(.foot)').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');io.observe(el)})};
+  const watch=()=>{if(!io||reduce)return;document.querySelectorAll('.shead,.card,.svc article,.proc li,.story>*,.tl>*,.contact .wrap>*:not(.foot):not(.sig)').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');io.observe(el)})};
   if(!reduce)setTimeout(()=>counters.forEach(runCount),350);
   watch();new MutationObserver(()=>watch()).observe(document.body,{childList:true,subtree:true});
   // pestaña activa del menú
