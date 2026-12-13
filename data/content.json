@@ -299,36 +299,74 @@
  },
  "services": [
   {
-   "t": "Ropa para FiveM",
-   "d": "Prendas personalizadas para tu servidor, tu banda o tu canal, listas para meter en el juego."
+   "t": "Recursos para FiveM",
+   "d": "Todo lo que necesita tu servidor de GTA V para tener una identidad propia, hecho a medida y listo para meter en el juego.",
+   "tags": [
+    "Ropa personalizada",
+    "Mapeados",
+    "Armas",
+    "Coches",
+    "Cadenas",
+    "Cursos 1 a 1"
+   ],
+   "img": ""
   },
   {
-   "t": "Mapeados",
-   "d": "Lobbies, zonas PvP y mapas a medida para que tu servidor tenga un sitio que se reconozca."
+   "t": "Figuras e impresión 3D",
+   "d": "Personajes y piezas modeladas en 3D para convertirlas en figuras, llaveros o merchandising de tu marca.",
+   "tags": [
+    "Diseño de personaje",
+    "Modelado 3D",
+    "Figuras",
+    "Llaveros",
+    "Animación 3D"
+   ],
+   "img": "img/works/vz-figura-planeta.jpg"
   },
   {
-   "t": "Armas y coches",
-   "d": "Skins de armas y vehículos con la estética de tu servidor, no las de siempre."
-  },
-  {
-   "t": "Intros y vídeos",
-   "d": "Intros de servidor y vídeos verticales que paran el scroll en TikTok y redes."
+   "t": "Ropa real y streetwear",
+   "d": "Prendas para tu marca, de la idea al archivo listo para producir, con gráficos propios que nadie más tiene.",
+   "tags": [
+    "Diseño de prendas",
+    "Gráficos",
+    "Mockups",
+    "Archivos para producción"
+   ],
+   "img": "img/works/1796762173243-cchpho.jpg"
   },
   {
    "t": "Logos y branding",
-   "d": "Un logo y una identidad visual coherente para que tu marca o tu servidor se vean serios."
-  },
-  {
-   "t": "Diseño de ropa real",
-   "d": "Prendas para tu marca de streetwear: diseño, mockups y archivos listos para producir."
+   "d": "Una identidad visual coherente para que tu marca, tu servidor o tu proyecto se vean serios desde el primer vistazo.",
+   "tags": [
+    "Logos",
+    "Identidad visual",
+    "Banners",
+    "Carteles",
+    "Anuncios"
+   ],
+   "img": "img/vz-logo.png"
   },
   {
    "t": "Webs y apps",
-   "d": "Webs, tiendas y herramientas a medida, con un diseño cuidado y fáciles de usar."
+   "d": "Webs, tiendas y aplicaciones a medida, con un diseño cuidado y fáciles de usar, como mi propia app VZ Studio.",
+   "tags": [
+    "Webs",
+    "Tiendas online",
+    "Apps de escritorio",
+    "Paneles a medida"
+   ],
+   "img": "img/works/vz-studio-portada.jpg"
   },
   {
-   "t": "Cursos 1 a 1",
-   "d": "Aprende a hacer ropa, mapeados, armas, coches, intros y cadenas, con clases y ayuda ilimitada."
+   "t": "Vídeo y contenido",
+   "d": "Intros, anuncios y vídeos verticales pensados para parar el scroll en TikTok y redes.",
+   "tags": [
+    "Intros",
+    "Anuncios",
+    "Vídeos verticales",
+    "Motion"
+   ],
+   "img": ""
   }
  ]
 }
