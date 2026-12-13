@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pablo Vélez VZ Studio</title>
+<title>Pablo Vélez · VZ Studio — Diseñador y modelador 3D</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,7 +11,9 @@
 <meta name="description" content="Pablo Vélez · VZ Studio. Diseñador y modelador 3D: ropa personalizada, prendas para videojuegos y branding.">
 <meta property="og:title" content="Pablo Vélez · VZ Studio">
 <meta property="og:description" content="Ropa personalizada, prendas para videojuegos, modelado 3D y branding.">
-<meta property="og:image" content="img/preview.png">
+<meta property="og:image" content="https://vz-portfolio.pages.dev/img/preview.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="VZ Studio">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +54,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px}
 .tabs a:hover{color:var(--ink);background:var(--panel)}
+@media(max-width:760px){.tabs{-webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}}
+.tabs a.on{color:var(--sand);background:var(--panel)}
 .tabs a.lock::after{content:" ·  privado";color:var(--brown);font-size:12px}
 @media(max-width:600px){.brand span{display:none}}
 </style>
@@ -78,28 +82,51 @@ button,input,select,textarea{font:inherit;color:inherit}
 .edchip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;border:1px dashed var(--brown);border-radius:16px;color:var(--soft);font-size:14px}
 .edchip b{color:var(--sand);font-weight:600}
 @media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.figs{justify-content:flex-start}}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.avail{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:rgba(216,200,171,.04)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#8fd18a;box-shadow:0 0 0 0 rgba(143,209,138,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,209,138,.55)}70%{box-shadow:0 0 0 9px rgba(143,209,138,0)}100%{box-shadow:0 0 0 0 rgba(143,209,138,0)}}
+.loc{font-variant-numeric:tabular-nums}
+.who p.tag{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:var(--ink);margin-top:14px;max-width:26ch}
+.who p.tag em{color:var(--sand)}
+.marquee{border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:linear-gradient(90deg,var(--bg),#13110f 50%,var(--bg));-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .trk{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .trk{animation-play-state:paused}
+.marquee span{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(20px,2.2vw,28px);color:var(--sand);white-space:nowrap;padding:0 22px;display:inline-flex;align-items:center;gap:44px}
+.marquee span::after{content:"✦";font-style:normal;font-size:.6em;color:var(--brown)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* aparición suave al hacer scroll */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card.rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),border-color .3s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marquee .trk{animation:none}}
 </style>
 <section class="band hero" id="inicio">
   <img class="ghoststar" src="img/vz-star.png" alt="">
   <div class="wrap inner">
+    <div class="topline"><span class="avail"><i></i>Disponible para nuevos proyectos</span><span class="loc">Madrid, España · <span id="clock">--:--</span></span></div>
     <img class="wordmark" src="img/vz-wordmark-v3.png" alt="VZ Studio">
     <div class="who">
       <div>
         <div class="me"><img class="avatar" src="img/pablo-foto-avatar-v2.jpg" alt="Pablo Vélez" width="68" height="68"><h1>Pablo Vélez</h1></div>
-        <p>Diseñador y modelador 3D. Ropa personalizada, prendas para videojuegos, branding y piezas visuales para marcas.</p>
+        <p class="tag">Diseño ropa, marcas y mundos en 3D <em>que se recuerdan.</em></p>
+        <p>Diseñador y modelador 3D: de prendas para videojuegos a streetwear real, branding y piezas visuales para marcas.</p>
       </div>
-      <div class="figs"><div><b>4</b><span>años diseñando</span></div><div><b>+500</b><span>clientes</span></div><div><b>+50</b><span>alumnos</span></div></div>
+      <div class="figs"><div><b data-count="4">4</b><span>años diseñando</span></div><div><b data-count="500" data-pre="+">+500</b><span>clientes</span></div><div><b data-count="50" data-pre="+">+50</b><span>alumnos</span></div></div>
     </div>
     <div class="cta"><a class="btn" href="#trabajos">Ver trabajos</a><a class="btn ghost" href="#contacto">Contactar</a></div>
     <div class="edchip" id="edChip" hidden><b>Modo editor</b><span>Los botones de añadir, editar y la sección Recursos solo los ves tú.</span><button class="btn sm" id="dlBtn">Descargar mi web</button><button class="btn ghost sm" id="helpBtn">Cómo publicarla</button></div>
   </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="trk" id="mq"></div></div>
 
 <style>
 .shead{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(16px,2.4vw,26px)}
 .shead h2{font-size:clamp(38px,5vw,60px);line-height:1}
 .shead p{margin:6px 0 0;color:var(--soft);max-width:52ch}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:22px;padding-bottom:2px}
+@media(max-width:760px){.chips{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}}
+.card .idx{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--brown);margin-right:8px}
 .chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;font-size:15px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--sand);color:#15120f;border-color:var(--sand)}
 .chip em{font-style:normal;opacity:.65;margin-left:5px;font-size:13px}
@@ -144,12 +171,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 .svc .n{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--sand);font-size:24px;line-height:1;opacity:.8}
 .svc h3{font-size:18px;margin:6px 0 0}
 .svc p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
+.proc{margin-top:clamp(26px,3.5vw,44px)}
+.proc h3{font-size:clamp(28px,3.2vw,38px);margin-bottom:14px}
+.proc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border-top:1px solid var(--line);counter-reset:p}
+.proc li{counter-increment:p;display:grid;gap:4px;padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.proc li::before{content:"0" counter(p);font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--brown);font-size:20px}
+.proc b{font-weight:600;font-size:17px}
+.proc span{color:var(--soft);font-size:15px;line-height:1.5}
+@media(min-width:900px){.proc li+li{padding-left:18px;border-left:1px solid var(--line)}}
 .svc-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border:1px dashed var(--brown);border-radius:16px;color:var(--soft)}
 .svc-cta b{color:var(--ink);font-weight:600}
 </style>
 <section class="band" id="servicios" style="border-top:1px solid var(--line)"><div class="wrap">
   <div class="shead"><div><h2 class="script">Qué ofrezco</h2><p>Todo lo que puedo hacer por tu servidor, tu marca o tu proyecto.</p></div></div>
   <div class="svc" id="svc"></div>
+  <div class="proc">
+    <h3 class="script">Cómo trabajo</h3>
+    <ol>
+      <li><b>Me cuentas tu idea</b><span>Por Discord, TikTok o email: qué necesitas, para qué y para cuándo.</span></li>
+      <li><b>Propuesta y presupuesto</b><span>Te paso referencias, un primer boceto y un precio cerrado.</span></li>
+      <li><b>Diseño y ajustes</b><span>Lo desarrollo y lo afinamos juntos hasta que quede como quieres.</span></li>
+      <li><b>Entrega lista para usar</b><span>Archivos finales preparados para el juego, la web, las redes o la imprenta.</span></li>
+    </ol>
+  </div>
   <div class="svc-cta"><span><b>¿Tienes una idea?</b> Cuéntamela y te paso presupuesto sin compromiso.</span><a class="btn" href="#contacto">Pedir presupuesto</a></div>
 </div></section>
 
@@ -205,6 +249,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mail{font-size:clamp(20px,3.6vw,40px);font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--sand);justify-self:start;padding-bottom:4px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .foot img{height:44px;width:auto;opacity:.9}
+.contact .kick{margin:0;color:var(--soft);font-size:17px}
+.contact .script.big{font-size:clamp(46px,8vw,112px);line-height:.98;letter-spacing:-.02em}
+.totop{color:var(--soft);text-decoration:none}.totop:hover{color:var(--sand)}
 .socials{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .socials a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .2s,background .2s}
 .socials a:hover{border-color:var(--sand);background:rgba(216,200,171,.06)}
@@ -212,11 +259,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .socials a small{color:var(--soft);font-weight:400}
 </style>
 <section class="band contact" id="contacto"><div class="wrap">
-  <h2 class="script">Hablemos</h2>
+  <p class="kick">¿Tienes un proyecto en mente?</p>
+  <h2 class="script big">Creemos algo<br>que se recuerde.</h2>
   <a class="mail" href="mailto:pablovelez.creative@gmail.com">pablovelez.creative@gmail.com</a>
   <div class="cta"><button class="btn" id="copyMail">Copiar correo</button><a class="btn ghost" href="mailto:pablovelez.creative@gmail.com">Escribir un email</a></div>
   <div class="socials" id="socials"></div>
-  <div class="foot"><img src="img/vz-logo.png" alt="VZ Studio"><span>© <span id="yr">2026</span> Pablo Vélez · VZ Studio</span></div>
+  <div class="foot"><img src="img/vz-logo.png" alt="VZ Studio"><span>© <span id="yr">2026</span> Pablo Vélez · VZ Studio</span><a class="totop" href="#inicio">Volver arriba ↑</a></div>
 </div></section>
 
 <style>
@@ -444,7 +492,7 @@ function renderWorks(){
   $('wChips').innerHTML=list.length?[`<button class="chip" data-wf="todo" aria-pressed="${wFilter==='todo'}">Todo<em>${list.length}</em></button>`,...secs.map(s=>`<button class="chip" data-wf="${s.id}" aria-pressed="${wFilter===s.id}">${esc(s.name)}<em>${counts[s.id]}</em></button>`)].join(''):'';
   order=secs.flatMap(s=>list.filter(w=>w.sec===s.id));
   const shown=wFilter==='todo'?order:order.filter(w=>w.sec===wFilter);
-  $('wGrid').innerHTML=shown.length?shown.map((w,i)=>`<button class="card${i===0&&shown.length>2?' big':''}" data-w="${esc(w.id)}"><div class="img"><img src="${esc(src(w.imgs[0]))}" alt="${esc(w.title)}" loading="lazy">${w.imgs.length>1?`<span class="n">${w.imgs.length} imágenes</span>`:''}</div><div class="row"><h3>${esc(w.title)}</h3><small>${esc(w.year)}</small></div><span class="cat">${esc(catName(w.sec))}</span></button>`).join('')
+  $('wGrid').innerHTML=shown.length?shown.map((w,i)=>`<button class="card${i===0&&shown.length>2?' big':''}" data-w="${esc(w.id)}"><div class="img"><img src="${esc(src(w.imgs[0]))}" alt="${esc(w.title)}" loading="lazy">${w.imgs.length>1?`<span class="n">${w.imgs.length} imágenes</span>`:''}</div><div class="row"><h3>${esc(w.title)}</h3><small>${esc(w.year)}</small></div><span class="cat"><span class="idx">${String(i+1).padStart(2,'0')}</span>${esc(catName(w.sec))}</span></button>`).join('')
    :`<div class="empty" style="grid-column:1/-1"><span class="script">${canEdit?'Empieza tu archivo':'Muy pronto'}</span><span>${canEdit?'Sube tu primer trabajo: ropa, prendas para videojuegos, modelos 3D, logos… Se ordenan solos por tipo.':'Estoy preparando la selección de trabajos. Escríbeme y te enseño lo que necesites.'}</span>${canEdit?'<button class="btn" data-act="addWork">+ Añadir trabajo</button>':''}</div>`;
 }
 function renderSteps(){
@@ -474,7 +522,8 @@ function renderStory(){
    :`<div class="empty"><span class="script">Cuenta tu historia</span><span>Escribe cómo empezaste, qué haces ahora y qué te mueve. Puedes añadir una foto.</span><button class="btn" data-act="story">Escribir mi historia</button></div>`;
 }
 function renderAll(){renderWorks();renderServices();renderStory();renderSteps();renderLinks();renderRes()}
-function renderServices(){$('svc').innerHTML=services.map((x,i)=>`<article><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('');$('servicios').hidden=!services.length}
+function renderMarquee(){const items=services.length?services.map(x=>x.t):['Ropa para FiveM','Diseño 3D','Branding','Streetwear'];const one=items.map(t=>`<span>${esc(t)}</span>`).join('');$('mq').innerHTML=one+one}
+function renderServices(){renderMarquee();$('svc').innerHTML=services.map((x,i)=>`<article><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('');$('servicios').hidden=!services.length}
 const ICO={tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.2 7.2 0 0 1-4-1.2v6.3a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7V3h3z"/></svg>',discord:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.3 4l-.5 1a15.6 15.6 0 0 0-5.6 0L8.7 4a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13.2 1.4 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.6 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.8 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>'};
 const okLink=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||'');
 function renderLinks(){const out=[];
@@ -756,6 +805,26 @@ if(!embedded&&APP_ICON&&window.claude?.use){window.claude.use('desktop').then(dk
   }
 })();
 }
+/* ---------- detalles de movimiento ---------- */
+(function(){
+  const $=id=>document.getElementById(id);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // hora de Madrid
+  const clk=$('clock');const tick=()=>{try{clk.textContent=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(_){}};tick();setInterval(tick,30000);
+  // cifras que suben
+  const counters=[...document.querySelectorAll('[data-count]')];
+  const runCount=el=>{const n=+el.dataset.count,pre=el.dataset.pre||'';if(reduce){el.textContent=pre+n;return}const t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(n*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  // aparición al hacer scroll
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');if(el.dataset.count)runCount(el);io.unobserve(el)}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+  const watch=()=>{if(!io||reduce)return;document.querySelectorAll('.shead,.card,.svc article,.proc li,.story>*,.tl>*,.contact .wrap>*:not(.foot)').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');io.observe(el)})};
+  if(!reduce)setTimeout(()=>counters.forEach(runCount),350);
+  watch();new MutationObserver(()=>watch()).observe(document.body,{childList:true,subtree:true});
+  // pestaña activa del menú
+  const links=[...document.querySelectorAll('#tabs a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy=()=>{const y=scrollY+innerHeight*.35;let cur=null;secs.forEach(s=>{if(!s.hidden&&s.offsetTop<=y)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+  addEventListener('scroll',spy,{passive:true});spy();
+})();
 </script>
 </body>
 </html>
